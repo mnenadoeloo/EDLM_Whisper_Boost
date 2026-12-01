@@ -5,3 +5,6 @@ __pycache__/
 *.npz
 *.wav
 *.log
+bench/models/
+.DS_Store
+.pytest_cache/

@@ -180,7 +180,7 @@ def sha256(path):
         return digest.hexdigest()
 
 
-def export(source, policy, output, library):
+def export(source, policy, output, library, donor=None):
     if source.resolve() == output.resolve():
         raise ValueError("The output must differ from the FP16 source")
     if sha256(source) != SOURCE_SHA:
@@ -203,6 +203,23 @@ def export(source, policy, output, library):
     default = policy["default"]["format"]
     overrides = {t.name: types[t.name] for t in tensors if t.eligible and types[t.name] != TYPE_ID[default]}
     ggml = GGML(library)
+    # Donor: another quantizer's output (GPTQ, imatrix) from the same FP16. Its blocks replace ours
+    # wherever the policy asks for the donor's type, so the map decides the format and the donor the method.
+    donated = {}
+    if donor:
+        if any(method != "rtn" for _, method in selections.values() if method != "copy"):
+            raise ValueError("A donor replaces RTN blocks only; drop calibration rules")
+        shapes = {t.name: t.shape for t in tensors}
+        donated = {t.name: t for t in read_index(donor)[1]
+                   if t.name in types and t.dtype == types[t.name] and t.dtype != TYPE_ID["F16"]
+                   and t.dtype in (2, 6, 8) and t.shape == shapes[t.name]}
+        if not donated:
+            raise ValueError(f"{donor} has no tensor of the type the policy asks for")
+        kinds = {t.dtype for t in donated.values()}
+        missing = [n for n, (dt, method) in selections.items() if dt in kinds and method != "copy" and n not in donated]
+        if missing:  # a partial donor would silently mix methods
+            raise ValueError(f"{donor} lacks {len(missing)} tensors of the donated type, e.g. {missing[0]}")
+        print(f"{len(donated)} tensors from {donor}")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as tmp:
         tmp_path = Path(tmp.name)
@@ -222,7 +239,11 @@ def export(source, policy, output, library):
                 dest.write(struct.pack(f"<{len(tensor.shape)}I", *tensor.shape) + name)
                 original.seek(tensor.offset)
                 payload = original.read(tensor.nbytes)
-                if dtype != tensor.dtype:
+                if tensor.name in donated:
+                    with donor.open("rb") as d:
+                        d.seek(donated[tensor.name].offset)
+                        payload = d.read(donated[tensor.name].nbytes)
+                elif dtype != tensor.dtype:
                     packed = ggml.quantize(payload, tensor, dtype)
                     method = selections[tensor.name][1]
                     if method != "rtn":
@@ -251,9 +272,10 @@ def main():
     parser.add_argument("--source", type=Path, default=SOURCE)
     ext = "dylib" if sys.platform == "darwin" else "so"
     parser.add_argument("--library", type=Path, default=ROOT / f".work/whisper.cpp/build/ggml/src/libggml-base.{ext}")
+    parser.add_argument("--donor", type=Path, help="take blocks of the policy's type from this model (GPTQ, imatrix)")
     parser.add_argument("--diagnostics", type=Path, help="Save per-matrix calibration reconstruction errors")
     args = parser.parse_args()
-    diagnostics = export(args.source, json.loads(args.policy.read_text()), args.output, args.library)
+    diagnostics = export(args.source, json.loads(args.policy.read_text()), args.output, args.library, args.donor)
     if args.diagnostics:
         args.diagnostics.write_text(json.dumps(diagnostics, indent=2) + "\n")
     print(f"{args.output}: {args.output.stat().st_size} bytes; sha256 {sha256(args.output)}")

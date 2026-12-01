@@ -1,0 +1,6 @@
+1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b  /home/karasaev.danat/work/EDLM_Whisper_Boost/bench/models/fp16.bin
+49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f  /home/karasaev.danat/work/EDLM_Whisper_Boost/bench/models/q8_0.bin
+f6099c17a4305c6d173ef90ab6f15150dcbb85332b7831313bf36a378d7c5a85  /home/karasaev.danat/work/EDLM_Whisper_Boost/bench/models/q4_0.bin
+1dd2f17e6df1e03fcff626f05bf2de8df3048aab1531e3b1aa19d774dd338122  /home/karasaev.danat/work/EDLM_Whisper_Boost/bench/models/m3_enc1.bin
+c83a3c9c71cfca434f424277c227ce61d649bd941d700dfa29bcd3eece33f552  /home/karasaev.danat/work/EDLM_Whisper_Boost/bench/models/encoder_C4.bin
+a1c938614f86b98ed1f72c11035b9ea994202226a0e54add06c36313914094d2  /home/karasaev.danat/work/EDLM_Whisper_Boost/bench/models/m3_enc1_C4.bin

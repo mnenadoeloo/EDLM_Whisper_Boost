@@ -74,7 +74,22 @@ def write_manifest(path, items):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    out = Path(ap.parse_args().out).resolve()
+    ap.add_argument("--test", action="store_true", help="only the held-out test sets (same sizes as dev)")
+    a = ap.parse_args()
+    out = Path(a.out).resolve()
+
+    if a.test:  # official test splits; ids are checked against dev/calib (Golos ids are hashes of the audio)
+        test_en = (save(reservoir(stream(LIBRI, "clean", "test"), 150), out / "test_en", "test_en_clean", "en")
+                   + save(reservoir(stream(LIBRI, "other", "test"), 150), out / "test_en", "test_en_other", "en"))
+        test_ru = save(reservoir(stream(GOLOS, "default", "test"), 500), out / "test_ru", "test_ru", "ru")
+        seen = {line.split("\t")[2] for f in ("dev_en.tsv", "dev_ru.tsv", "calib_ids.tsv")
+                for line in open(out / f, encoding="utf-8")}
+        overlap = {i["id"] for i in test_en + test_ru} & seen
+        assert not overlap, f"{len(overlap)} test files are also in dev or calib"
+        write_manifest(out / "test_en.tsv", test_en)
+        write_manifest(out / "test_ru.tsv", test_ru)
+        print("done:", out)
+        return
 
     dev_en = (save(reservoir(stream(LIBRI, "clean", "validation"), 150), out / "dev_en", "dev_en_clean", "en")
               + save(reservoir(stream(LIBRI, "other", "validation"), 150), out / "dev_en", "dev_en_other", "en"))

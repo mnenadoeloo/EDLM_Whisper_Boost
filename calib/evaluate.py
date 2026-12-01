@@ -1,4 +1,4 @@
-import argparse, csv, json, os, re, statistics, subprocess, sys, tempfile, threading, time
+import argparse, csv, json, math, os, re, statistics, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 
 import jiwer
@@ -14,7 +14,18 @@ def parse_ms(log, key):
     assert m, f"'{key} time' not found in whisper-cli log"
     return float(m.group(1))
 
+def audio_ctx(window, duration):
+    """whisper-cli -ac for one file; 0 = full 30 s window."""
+    if window == "mp768":  # mixed-precision: by duration, at least 768 positions
+        return min(1500, max(768, 64 * math.ceil((duration + 1.0) * 50 / 64)))
+    if window == "gptq":   # whisper-quantization: duration bands
+        return 512 if duration <= 9.5 else 1024 if duration <= 19.5 else 0
+    assert window == "full", f"unknown window {window}"
+    return 0
+
 def self_check():
+    assert [audio_ctx("mp768", d) for d in (5, 20, 29)] == [768, 1088, 1500]
+    assert [audio_ctx("gptq", d) for d in (9.5, 9.6, 25)] == [512, 1024, 0]
     assert normalize_ru("Ёлка, 5 — раз-два!  ") == "елка 5 раз два"
     assert parse_ms("x:     load time =   12.50 ms\n", "load") == 12.5
     ballast = bytearray(200 * 2**20)
@@ -71,13 +82,27 @@ def run_cli(cmd, gpu):
         print("warning: whisper-cli not found in nvidia-smi compute apps, VRAM not recorded", flush=True)
     return log, rss_mb, (peak[0] or None) if gpu else None
 
-def transcribe(a, model, rows):
+def transcribe(a, model, rows, window):
+    """One whisper-cli call per audio-context group, results back in row order."""
+    groups = {}
+    for i, r in enumerate(rows):
+        groups.setdefault(audio_ctx(window, r["duration"]), []).append(i)
+    hyps, seconds, rss, vram, fp, fh = [None] * len(rows), 0.0, 0.0, None, 0, 0
+    for ctx, idx in groups.items():
+        h, s, m, v, p, q = transcribe_group(a, model, [rows[i] for i in idx], ctx)
+        for i, x in zip(idx, h):
+            hyps[i] = x
+        seconds, rss, fp, fh = seconds + s, max(rss, m), fp + p, fh + q
+        vram = v if vram is None else max(vram, v or 0)
+    return hyps, seconds, rss, vram, fp, fh
+
+def transcribe_group(a, model, rows, ctx):
     txts = [Path(r["path"] + ".txt") for r in rows]
     for t in txts:
         t.unlink(missing_ok=True)
     cmd = (["taskset", "-c", a.cpus] if a.cpus else []) + [
         a.cli, "-m", model, "-l", rows[0]["lang"], "-t", str(a.threads),
-        "-bs", "1", "-bo", "1", "-nt", "-otxt"]
+        "-bs", "1", "-bo", "1", "-nt", "-otxt", "-ac", str(ctx)]
     if not a.fallback:
         cmd.append("-nf")
     if a.cpu:
@@ -138,7 +163,9 @@ def main():
             row = dict(zip(["path", "text", "id", "subset", "lang"], line.rstrip("\n").split("\t")))
             subsets.setdefault(row["subset"], []).append(row)
 
-    names = [Path(m).stem for m in a.models]
+    # model spec: path[@window], window in full|mp768|gptq; the name gets a +window suffix
+    specs = [(m.partition("@")[0], m.partition("@")[2] or "full") for m in a.models]
+    names = [Path(p).stem + ("" if w == "full" else "+" + w) for p, w in specs]
     assert len(set(names)) == len(names), f"model file names must differ: {names}"
     pairs = [p.split(":") for p in a.compare]
     assert all(len(p) == 2 and set(p) <= set(names) for p in pairs), f"--compare must use {names}"
@@ -151,11 +178,12 @@ def main():
     for subset, rows in subsets.items():
         norm = normalizers[rows[0]["lang"]]
         rows = [r for r in rows if norm(r["text"])][: a.limit]
-        duration = sum(sf.info(r["path"]).duration for r in rows)
+        for r in rows:
+            r["duration"] = sf.info(r["path"]).duration
+        duration = sum(r["duration"] for r in rows)
         base_wer = None
-        for model in a.models:
-            name = Path(model).stem
-            runs = [transcribe(a, model, rows) for _ in range(a.repeats)]
+        for (model, window), name in zip(specs, names):
+            runs = [transcribe(a, model, rows, window) for _ in range(a.repeats)]
             hyps = runs[0][0]
             refs_n = [norm(r["text"]) for r in rows]
             hyps_n = [norm(h) for h in hyps]
@@ -166,7 +194,7 @@ def main():
             base_wer = wer if base_wer is None else base_wer
             vram = [r[3] for r in runs if r[3] is not None]
             results.append({
-                "model": name, "subset": subset, "device": "cpu" if a.cpu else "gpu",
+                "model": name, "window": window, "subset": subset, "device": "cpu" if a.cpu else "gpu",
                 "threads": a.threads, "cpus": a.cpus or "", "fallback": a.fallback, "files": len(rows),
                 "fallbacks_p": runs[0][4], "fallbacks_h": runs[0][5],
                 "audio_s": round(duration, 1), "wer": round(wer, 3), "cer": round(rate(chars), 3),
