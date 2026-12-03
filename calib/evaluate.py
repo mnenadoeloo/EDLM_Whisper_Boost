@@ -173,6 +173,7 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "compare.txt").unlink(missing_ok=True)
+    (out / "predictions.tsv").unlink(missing_ok=True)
     results, word_counts = [], {}
 
     for subset, rows in subsets.items():
@@ -205,10 +206,13 @@ def main():
                 "model_mb": round(os.path.getsize(model) / 2**20, 1),
             })
             print(results[-1], flush=True)
-            with open(out / f"pred_{subset}_{name}.tsv", "w", encoding="utf-8", newline="") as f:
+            pred = out / "predictions.tsv"
+            with open(pred, "a", encoding="utf-8", newline="") as f:
                 w = csv.writer(f, delimiter="\t")
-                w.writerow(["id", "ref", "hyp", "ref_norm", "hyp_norm"])
-                w.writerows([r["id"], r["text"], h, rn, hn] for r, h, rn, hn in zip(rows, hyps, refs_n, hyps_n))
+                if not f.tell():
+                    w.writerow(["subset", "model", "id", "ref", "hyp", "ref_norm", "hyp_norm"])
+                w.writerows([subset, name, r["id"], r["text"], h, rn, hn]
+                            for r, h, rn, hn in zip(rows, hyps, refs_n, hyps_n))
             with open(out / "results.csv", "w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=results[0].keys())
                 w.writeheader()

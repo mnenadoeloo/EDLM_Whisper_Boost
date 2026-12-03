@@ -1,0 +1,50 @@
+{
+ "args": {
+  "models": [
+   "bench/models/m3_enc1_C4.bin",
+   "bench/models/m3_enc1.bin"
+  ],
+  "manifests": [
+   "../asr_data/dev_en.tsv",
+   "../asr_data/dev_ru.tsv"
+  ],
+  "panel": "bench/panel_dev.tsv",
+  "per_subset": 50,
+  "out": "bench/results/paired/xeon_c4_check",
+  "hf": "../whisper-small",
+  "compare": [
+   "m3_enc1:m3_enc1_C4"
+  ],
+  "runs": 3,
+  "cpu": true,
+  "cpus": "8,9,10,11",
+  "threads": 4,
+  "fallback": true,
+  "runtime": "/home/karasaev.danat/work/EDLM_Whisper_Boost/mixed-precision/.work/whisper.cpp",
+  "build": "build-cuda"
+ },
+ "host": "research-cluster-karasaev-2edanat",
+ "cpu": "x86_64",
+ "gpu": null,
+ "runtime_commit": "4979e04f5dcaccb36057e059bbaed8a2f5288315",
+ "models": {
+  "bench/models/m3_enc1_C4.bin": {
+   "sha256": "a1c938614f86b98ed1f72c11035b9ea994202226a0e54add06c36313914094d2",
+   "mb": 152.2
+  },
+  "bench/models/m3_enc1.bin": {
+   "sha256": "1dd2f17e6df1e03fcff626f05bf2de8df3048aab1531e3b1aa19d774dd338122",
+   "mb": 152.2
+  }
+ },
+ "contexts": [
+  "m3_enc1_C4.bin@0",
+  "m3_enc1.bin@0"
+ ],
+ "panel": "bench/panel_dev.tsv",
+ "files": {
+  "dev_en_clean": 50,
+  "dev_en_other": 50,
+  "dev_ru": 50
+ }
+}

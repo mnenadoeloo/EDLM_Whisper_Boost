@@ -1,0 +1,55 @@
+{
+ "args": {
+  "models": [
+   "bench/models/fp16.bin",
+   "bench/models/fp16.bin@mp768",
+   "bench/models/fp16.bin@gptq"
+  ],
+  "manifests": [
+   "../asr_data/dev_en.tsv",
+   "../asr_data/dev_ru.tsv"
+  ],
+  "panel": "bench/panel_dev.tsv",
+  "per_subset": 50,
+  "out": "bench/results/paired/xeon_fp16_windows",
+  "hf": "../whisper-small",
+  "compare": [
+   "fp16:fp16+mp768",
+   "fp16:fp16+gptq"
+  ],
+  "runs": 3,
+  "cpu": true,
+  "cpus": "8,9,10,11",
+  "threads": 4,
+  "fallback": true,
+  "runtime": "/home/karasaev.danat/work/EDLM_Whisper_Boost/mixed-precision/.work/whisper.cpp",
+  "build": "build-cuda"
+ },
+ "host": "research-cluster-karasaev-2edanat",
+ "cpu": "x86_64",
+ "gpu": null,
+ "runtime_commit": "4979e04f5dcaccb36057e059bbaed8a2f5288315",
+ "models": {
+  "bench/models/fp16.bin": {
+   "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+   "mb": 465.0
+  }
+ },
+ "contexts": [
+  "fp16.bin@0",
+  "fp16.bin@768",
+  "fp16.bin@832",
+  "fp16.bin@896",
+  "fp16.bin@960",
+  "fp16.bin@1024",
+  "fp16.bin@1152",
+  "fp16.bin@1472",
+  "fp16.bin@512"
+ ],
+ "panel": "bench/panel_dev.tsv",
+ "files": {
+  "dev_en_clean": 50,
+  "dev_en_other": 50,
+  "dev_ru": 50
+ }
+}

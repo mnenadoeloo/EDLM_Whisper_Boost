@@ -1,0 +1,8 @@
+dev_en_clean: time(fp16) / time(fp16+mp768) = 2.269x, 95% CI [2.114, 2.395]; WER(fp16+mp768) - WER(fp16) = -0.257 pp, 95% CI [-0.867, +0.252]
+dev_en_other: time(fp16) / time(fp16+mp768) = 2.419x, 95% CI [2.323, 2.482]; WER(fp16+mp768) - WER(fp16) = +0.120 pp, 95% CI [-0.861, +1.078]
+dev_ru: time(fp16) / time(fp16+mp768) = 2.498x, 95% CI [2.486, 2.509]; WER(fp16+mp768) - WER(fp16) = -0.323 pp, 95% CI [-5.080, +4.895]
+all: time(fp16) / time(fp16+mp768) = 2.390x, 95% CI [2.319, 2.445]
+dev_en_clean: time(fp16) / time(fp16+gptq) = 2.638x, 95% CI [2.317, 3.008]; WER(fp16+gptq) - WER(fp16) = -0.257 pp, 95% CI [-0.926, +0.298]
+dev_en_other: time(fp16) / time(fp16+gptq) = 3.054x, 95% CI [2.676, 3.443]; WER(fp16+gptq) - WER(fp16) = +0.360 pp, 95% CI [-0.710, +1.458]
+dev_ru: time(fp16) / time(fp16+gptq) = 3.631x, 95% CI [3.447, 3.745]; WER(fp16+gptq) - WER(fp16) = -0.968 pp, 95% CI [-5.733, +4.000]
+all: time(fp16) / time(fp16+gptq) = 3.050x, 95% CI [2.836, 3.271]
