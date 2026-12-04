@@ -209,8 +209,8 @@ def main():
     parser.add_argument("--summary-only", action="store_true",
                         help="write per-language metrics for the measured models without pilot policy selection")
     parser.add_argument("--configs", nargs="+", help="score only this completed experiment stage")
-    parser.add_argument("--raw", type=Path, default=Path("results/raw"))
-    parser.add_argument("--out", type=Path, default=Path("results"))
+    parser.add_argument("--raw", type=Path, default=Path(".work/rerun/raw"))
+    parser.add_argument("--out", type=Path, default=Path(".work/rerun"))
     args = parser.parse_args()
     if args.split not in ("dev", "test") and not args.summary_only:
         parser.error("Use --summary-only for a split outside the original dev/test pilot")

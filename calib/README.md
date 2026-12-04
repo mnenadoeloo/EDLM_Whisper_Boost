@@ -48,39 +48,51 @@ work/
 └── asr_data/           # создаёт prepare_data.py
 ```
 
-Результаты пишутся в `calib/results/`.
+Опубликованные замеры лежат в [results/](results/). Новая серия по умолчанию сохраняется в `.work/calib/` в корне репозитория.
 
 ### 1. Подготовка и сборка
 
-Из `EDLM_Whisper_Boost/`:
+Выполните из корня репозитория на Linux с CUDA. Для CPU-замеров потребуется `taskset`.
 
 ```bash
-pip install torch transformers datasets soundfile scipy numpy safetensors jiwer huggingface_hub cmake
-python -c "from huggingface_hub import snapshot_download as d; d('openai/whisper-small', local_dir='../whisper-small')"
+uv venv --python 3.11 .work/calib-env
+source .work/calib-env/bin/activate
+uv pip install torch transformers datasets soundfile scipy numpy safetensors jiwer huggingface_hub cmake
+uv run --no-project python -c "from huggingface_hub import snapshot_download as d; d('openai/whisper-small', local_dir='../whisper-small')"
 git clone https://github.com/openai/whisper ../openai-whisper
 git clone https://github.com/ggml-org/whisper.cpp
-cd whisper.cpp
-git checkout 5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec
-git apply ../calib/whisper_imatrix.patch
-cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=1
-cmake --build build -j8 --target whisper-quantize whisper-cli
-python models/convert-h5-to-ggml.py ../../whisper-small ../../openai-whisper .
+(
+  cd whisper.cpp
+  git checkout 5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec
+  git apply ../calib/whisper_imatrix.patch
+  cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=1
+  cmake --build build -j8 --target whisper-quantize whisper-cli
+  uv run --no-project python models/convert-h5-to-ggml.py ../../whisper-small ../../openai-whisper .
+)
 ```
 
-Все команды ниже выполняются из `whisper.cpp/`.
+Командный `bench/run.sh` использует этот же `whisper.cpp/build/bin/whisper-quantize`. Для общего теста он готовит отдельный файл `models/stats.bin` в каталоге командного запуска.
 
 ### 2. Данные и эксперимент
 
-Из `whisper.cpp/`:
+Из корня репозитория в том же окружении:
 
 ```bash
-python ../calib/prepare_data.py --out ../../asr_data
-nohup bash ../calib/run.sh > run.log 2>&1 &
+uv run --no-project python calib/prepare_data.py --out ../asr_data
+bash calib/run.sh
 ```
 
-`run.sh` собирает статистики на калибровке и на dev (dev — только для ошибки по слоям), квантует A/B/C в Q4_1 и Q5_1 и проверяет, что статистики применились ко всем 192 слоям, затем считает ошибку по слоям, оценивает все модели на GPU в двух режимах, замеряет CPU (`CPUS=8,9,10,11` по умолчанию, номера ядер проверить через `lscpu -e`) и запускает абляцию. В конце лога — `ALL DONE`.
+`run.sh` собирает статистику на калибровке и на dev, квантует A/B/C в Q4_1 и Q5_1 и проверяет применение статистики к 192 слоям. Основные веса, журналы, контрольные суммы и таблицы появятся в `.work/calib/main/`. Метрики GPU с fallback находятся в `main/gpu_fallback/results.csv`, CPU — в `main/cpu/results.csv`. Для CPU по умолчанию выделяются ядра `CPUS=8,9,10,11` (номера можно проверить через `lscpu -e`). Статистика dev используется для оценки ошибки по слоям.
 
-Не запускайте одновременно другой `evaluate.py` на тех же аудио: временные `.txt` пишутся рядом с ними.
+В конце основного запуска скрипт автоматически проверяет размер калибровки для Q4_1. Результаты и веса для 20, 50 и 200 записей лежат в `ablation_q4_1/` рядом с `main/`. Чтобы дополнительно проверить Q5_1 на той же серии, выполните `bash calib/ablation.sh q5_1`. Результаты появятся в `ablation_q5_1/`. В конце каждого успешного запуска выводится `ALL DONE`.
+
+Для отдельной серии задайте `CALIB_RUN_DIR`. Относительный путь отсчитывается от корня репозитория, также можно передать абсолютный. Оба скрипта используют один каталог серии. Основной запуск и каждая абляция создают себе новый подкаталог. Если он уже существует, скрипт остановится и сохранит предыдущие файлы.
+
+```bash
+export CALIB_RUN_DIR=.work/calib-repeat
+bash calib/run.sh
+bash calib/ablation.sh q5_1
+```
 
 ## Протокол
 
@@ -208,7 +220,7 @@ Fallback добавлен после того, как на dev обнаружи�
 
 ## Где лежат результаты
 
-| Папка в `calib/results/` | Содержимое |
+| Опубликованные файлы в [calib/results/](results/) | Содержимое |
 |---|---|
 | `gpu`, `gpu_fallback` | все 7 моделей, без fallback и с ним |
 | `cpu` | скорость и память на CPU |

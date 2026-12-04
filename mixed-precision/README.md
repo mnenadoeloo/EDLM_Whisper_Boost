@@ -26,9 +26,10 @@
 
 [Как добавить модель коллеги и провести общий замер](docs/team-merge.md) · [Запуск на CPU, Metal или CUDA](docs/target-tuning.md) · [Как повторить отдельный эксперимент](docs/reproduce.md)
 
-Для первого запуска нужны Python 3.11+, uv, Git, curl, ffmpeg и компилятор C++. Из корня проекта соберите CPU-версию, подготовьте малую выборку и запустите подбор. Скрипт сам соберёт недостающие Q4 и смешанные веса из закреплённой FP16.
+Для первого запуска нужны Python 3.11+, uv, Git, curl, ffmpeg и компилятор C++. Из корня репозитория перейдите в `mixed-precision/` и работайте в этой папке, в том числе для запуска демо. Команды ниже собирают CPU-версию, готовят малую выборку и подбирают модель. Скрипт сам соберёт недостающие Q4 и смешанные веса из закреплённой FP16.
 
 ```sh
+cd mixed-precision
 uv run scripts/setup_runtime.py --backend cpu
 uv run --with pyarrow==25.0.1 python scripts/prepare_audio.py
 uv run research/tune_target.py --backend cpu --out .work/team-cpu \

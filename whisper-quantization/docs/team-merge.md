@@ -2,9 +2,10 @@
 
 ## Собрать чекпоинт
 
-Команды ниже выполняются из каталога `whisper-quantization`. Нужны Python 3.11, CMake, компилятор C++ и FFmpeg.
+Начните в корне репозитория. Для сборки нужны Python 3.11, CMake, компилятор C++ и FFmpeg.
 
 ```sh
+cd whisper-quantization
 python3.11 -m venv .runtime/venv
 .runtime/venv/bin/python -m pip install -r requirements.txt
 git clone --depth 1 --branch v1.8.3 https://github.com/ggml-org/whisper.cpp.git .runtime/whisper.cpp
@@ -28,26 +29,25 @@ VECLIB_MAXIMUM_THREADS=4 .runtime/venv/bin/python calibrate.py \
 
 Ожидаемый commit whisper.cpp — `2eeeba56e9edd762b4b38467bab96c2517163158`. SHA-256 исходного F16 — `1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b`. На машине замера сборка потребовала SDK macOS 26.5 через `-DCMAKE_OSX_SYSROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk`. После сборки возьмите фактический SHA-256 из JSON рядом с моделью. [Хеши и калибровочные IDs пилота](../results/calibration.json)
 
-## Подключить к командному бенчмарку
+## Проверить модель на двух записях
 
-Скопируйте готовый `gptq-q4_0-16.bin` под именем `.work/models/team_gptq.bin` в рабочую папку `EDLM_Whisper_Boost`. Из корня командного репозитория после его настройки:
+После сборки выполните из `whisper-quantization/` в том же терминале. Бенчмарк загрузит готовый GPTQ-16 из папки экспорта и распознает по одной записи на русском и английском.
 
 ```sh
-shasum -a 256 .work/models/team_gptq.bin
-uv run research/benchmark.py smoke team_gptq+ctx768 --backend cpu --repeats 1 --output .work/team-gptq-smoke
-uv run research/benchmark.py m3_panel q4_0+ctx768 team_gptq+ctx768 \
-  --backend cpu --threads 4 --repeats 1 --output .work/team-gptq-panel/raw
-uv run research/analyze.py m3_panel --raw .work/team-gptq-panel/raw \
-  --out .work/team-gptq-panel --summary-only
+cd ../mixed-precision
+uv run scripts/setup_runtime.py --backend cpu
+uv run --with pyarrow==25.0.1 python scripts/prepare_audio.py --split smoke
+uv run research/benchmark.py smoke gptq-q4_0-16+ctx768 --backend cpu --repeats 1 \
+  --overrides ../whisper-quantization/.runtime/models/full --output .work/team-gptq-smoke
 ```
 
-Для оценки GPTQ берите тот же Q4_0-контроль, окно, runtime, устройство и декодирование. Для оценки окна меняйте только окно и явно указывайте состояние FA. Наши чекпоинты прошли проверку в штатном whisper.cpp v1.8.3. Команды выше используют интерфейс командного репозитория. [Командная инструкция](https://github.com/mnenadoeloo/EDLM_Whisper_Boost/blob/579249a889931b33a0514396dab484fa1ce8465f/docs/team-merge.md)
+Расшифровки и время появятся в `mixed-precision/.work/team-gptq-smoke/`. Для общего сравнения на Xeon и A100 командный сценарий использует единые FP16 и контрольный Q4_0. Он собирает GPTQ-16 и GPTQ-64 в подкаталоге `models/` выбранного каталога запуска. [Командный запуск](../../bench/README.md#как-запустить)
 
 Если команда собирает смешанный checkpoint из F16, `gptq(weights, second_moment, damp).pack()` возвращает байты одного тензора Q4_0. `weights` имеет форму `[out_features, in_features]`. Строки и столбцы второго момента должны идти в порядке входных каналов исходного тензора. Применяйте этот метод к Q4_0-тензорам и экспортируйте каждый тензор напрямую из F16. [Реализация GPTQ](../q4.py)
 
 ## Повтор прогона с аудиоокном
 
-Соберите предыдущий штатный Q4_0. Подготовьте старые dev-манифесты для исключения их записей, затем получите Parquet фиксированных ревизий.
+Команды этого раздела выполняйте из `whisper-quantization/` после сборки штатного Q4_0. Подготовьте старые dev-манифесты для исключения их записей, затем получите Parquet фиксированных ревизий.
 
 ```sh
 .runtime/venv/bin/python -m pip install pyarrow

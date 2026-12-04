@@ -1,4 +1,5 @@
 whisper.cpp/
+/.work/
 __pycache__/
 
 *.bin

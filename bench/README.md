@@ -1,6 +1,73 @@
 # Общий замер методов на одном железе
 
-Для общего сравнения все методы прогоняются на одном сервере и одной выборке. В финальном тесте модели остаются в памяти между записями. Сервер тот же, что в [calib](../calib/README.md#протокол): NVIDIA A100 80GB и Intel Xeon Gold 6338, 4 потока закреплены через `taskset`.
+В финальном тесте команда распознала одни и те же 800 записей на четырёх ядрах Xeon Gold 6338 и на NVIDIA A100. Модели оставались в памяти между записями. [Результаты по устройствам и языкам](slide_table.md)
+
+## Как запустить
+
+Начните в корне репозитория. Выберите один из трёх вариантов.
+
+### 1. Проверить цифры по готовым журналам
+
+Нужны Python и `uv`. Команда берёт время каждой записи из `runs.tsv`, WER по корпусам из `results.csv` и строит график без GPU, весов и аудио.
+
+```bash
+uv run --with matplotlib==3.10.7 bench/budget_curve.py
+```
+
+В терминале появятся победители при каждом допуске WER. На сохранённых данных при +1 п.п. на Xeon получается 6,82×, при +2 п.п. — 6,96×. Это оценки ускорения через общую модель. На A100 при обоих допусках получается 1,13×. Новый график лежит в `.work/reports/budget_curve.png`. Прямое измерение **6,55×** на Xeon можно сверить в [журнале пары FP16 и M3 + C4](results/final/xeon_fp16/compare.txt).
+
+### 2. Распознать две записи на своём CPU
+
+Этот прогон сравнивает FP16 со смешанной картой M3 при полном окне. По одной записи Golos и LibriSpeech достаточно, чтобы проверить сборку, загрузку моделей, WER и таймер. Для сравнения качества на корпусе используйте полный тест.
+
+Для первого запуска нужны Python 3.11+, `uv`, Git, curl, ffmpeg, компилятор C++ и интернет. Скрипты скачивают FP16 (465 МиБ) и два исходных файла Parquet, чтобы извлечь нужные WAV.
+
+```bash
+(
+  set -e
+  cd mixed-precision
+  uv run scripts/setup_runtime.py --backend cpu
+  uv run --with pyarrow==25.0.1 scripts/prepare_audio.py --split smoke
+  uv run scripts/export_model.py policies/m3_enc1.json .work/models/m3_enc1.bin
+  run_dir=$(mktemp -d .work/smoke.XXXXXX)
+  uv run research/benchmark.py smoke fp16 m3_enc1 --backend cpu --threads 4 --repeats 1 --output "$run_dir/raw"
+  uv run research/analyze.py smoke --raw "$run_dir/raw" --out "$run_dir" --summary-only
+  cat "$run_dir/smoke-summary.csv"
+)
+```
+
+Каждый запуск создаёт каталог `mixed-precision/.work/smoke.*`. В нём остаются транскрипции, время и сводка с отдельными строками RU и EN. Короткий прогон включает запуск CLI и загрузку модели в замер времени. В полном тесте модель уже в памяти.
+
+На тестовом Mac линковщику Xcode потребовался совместимый SDK. Для чистой сборки мы задали `export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk` перед запуском `setup_runtime.py`.
+
+### 3. Повторить полный тест на 800 записях
+
+Нужен Linux-сервер с NVIDIA GPU, CUDA Toolkit, компилятором C++, `uv` и четырьмя доступными ядрами CPU. Для подготовки окружения и квантователя выполните [шаг «Подготовка и сборка»](../calib/README.md#1-подготовка-и-сборка). В корне репозитория с этим Python-окружением выполните `uv run --no-project python calib/prepare_data.py --out ../asr_data`, если данные ещё не подготовлены. Скриптам нужны списки калибровки и dev в `../asr_data/`, модель Hugging Face и `normalizer.json` в `../whisper-small/`.
+
+```bash
+(
+  set -e
+  mkdir -p .work
+  BENCH_RUN_DIR=$(mktemp -d "$PWD/.work/team-bench.XXXXXX")
+  export BENCH_RUN_DIR
+  echo "$BENCH_RUN_DIR"
+  export CPUS=8,9,10,11   # замените на четыре доступных ядра по lscpu -e и taskset -pc $$
+  export CPUS_A="$CPUS" CPUS_B=""   # все пары финального теста последовательно
+  bash bench/run.sh
+  bash bench/combos.sh
+  bash bench/test.sh
+  bash bench/xeon_maps.sh
+  bash bench/final_test.sh
+  uv run --with matplotlib==3.10.7 bench/budget_curve.py \
+    --results "$BENCH_RUN_DIR/results/final" --out "$BENCH_RUN_DIR/reports/budget_curve.png"
+)
+```
+
+Первые этапы собирают веса и донорские модели, готовят test и подбирают карты по профилю CPU. Последний скрипт измеряет финалистов на одинаковых 500 русских и 150 + 150 английских записях. Если подготовительные этапы уже прошли, укажите их `BENCH_RUN_DIR` и запустите оставшиеся команды. Для независимого повтора создайте новый каталог.
+
+В `$BENCH_RUN_DIR/results/final/` каждая пара Xeon и общий прогон A100 получают свои `runs.tsv` (время и текст каждой записи), `results.csv` (WER и RTF), `compare.txt` (парные интервалы) и `meta.json` (настройки и хеши моделей). Внутри каталога запуска `models/` содержит веса, `xeon/` — профиль и карты CPU, `logs/<этап>/run.log` — ход расчёта. Без `BENCH_RUN_DIR` скрипты используют `.work/team-bench/`. [Архив результатов команды](results/)
+
+## Модели и условия
 
 | Модель | Метод | Откуда |
 |---|---|---|
@@ -20,16 +87,6 @@
   - `mp768` — mixed-precision: `min(1500, max(768, 64·⌈(длительность + 1)·50/64⌉))`;
   - `gptq` — whisper-quantization: до 9,5 с — 512, до 19,5 с — 1024, длиннее — полное.
 
-## Запуск
-
-Нужны: калибровочный whisper.cpp в `whisper.cpp/` (сборка по [calib/README.md](../calib/README.md)), `../asr_data` и `../whisper-small`, CUDA Toolkit и `uv` (он же ставит Python 3.11 для GPTQ). Запуск из корня репозитория:
-
-```bash
-nohup bash bench/run.sh > bench.log 2>&1 &   # в конце лога "ALL DONE"
-```
-
-`CPUS` (по умолчанию `8,9,10,11`) задаёт ядра для замера на CPU. Результаты: `bench/results/{gpu,gpu_fallback,cpu}/` (`results.csv`, `compare.txt`) и `bench/results/sha256.txt`. Модели лежат в `bench/models/`, они в `.gitignore`.
-
 ## Комбинации методов
 
 `bench/combos.sh` (после `run.sh`) сочетает карты mixed-precision с другими методами. Карта задаёт, какие матрицы хранятся в Q8_0, а блоки Q4_0 берутся у донора через `export_model.py --donor`:
@@ -38,7 +95,7 @@ nohup bash bench/run.sh > bench.log 2>&1 &   # в конце лога "ALL DONE"
 - `B4` — оптимизатор масштаба из calib без статистик (`--imatrix-ones`), Q4_0;
 - `C4` — тот же оптимизатор с imatrix (`--imatrix stats.bin`), Q4_0.
 
-Карты: `enc_ffn`, `encoder`, `dec_ffn`, `m3_enc1`; модели называются `<карта>_<донор>`. Экспортёр проверяет, что донор покрывает все тензоры Q4_0 карты. Замер — GPU с fallback в трёх окнах, результаты в `bench/results/combos/`. CPU не замеряется: скорость определяют типы тензоров, а они у комбинации те же, что у карты.
+Карты: `enc_ffn`, `encoder`, `dec_ffn`, `m3_enc1`; модели называются `<карта>_<донор>`. Экспортёр проверяет, что донор покрывает все тензоры Q4_0 карты. На этом этапе команда измеряла GPU с fallback в трёх окнах. [Архив сравнения доноров](results/combos/)
 
 ## Проверка на test
 
@@ -49,18 +106,13 @@ nohup bash bench/run.sh > bench.log 2>&1 &   # в конце лога "ALL DONE"
 
 Опорные: `fp16`, `q8_0`, `q4_0`, `m3_enc1`. Правило: выбор подтверждается, если на test знак и порядок эффектов те же — `encoder_C4` не хуже fp16 значимо, `m3_enc1_C4` лучше `m3_enc1` и `q4_0`.
 
-`bench/test.sh` (после `run.sh` и `combos.sh`) скачивает test-наборы (`prepare_data.py --test`: LibriSpeech test-clean/test-other по 150, Golos farfield test 500, проверка, что id не пересекаются с dev и calib) и меряет GPU с fallback в трёх окнах и CPU на 50 файлах. Результаты — `bench/results/test/`.
+`bench/test.sh` скачивает test-наборы (LibriSpeech test-clean/test-other по 150, Golos farfield test 500), проверяет, что ID не пересекаются с dev и калибровкой, и измеряет GPU с fallback в трёх окнах и CPU на 50 файлах каждого набора. [Архив первого теста](results/test/)
 
 ## Парные замеры скорости
 
-`bench/paired.py` держит модели в памяти (свой контекст whisper на каждую пару модель × окно, как `whisper-cli` с одним `-ac`), прогревает их и меряет каждую запись отдельно, в нескольких прогонах с чередованием порядка. Пишет время энкодера и декодера, число токенов и повторных попыток. Панель — `bench/panel_dev.tsv` (по 50 записей dev на корпус, от коротких до длинных). Запуск из корня репозитория:
+`bench/paired.py` прогревает модели, держит их в памяти и измеряет каждую запись отдельно. Помимо общего времени сохраняет время энкодера и декодера, число токенов и повторных попыток. Для замеров на dev команда использовала по 50 записей каждого корпуса, от коротких до длинных. На CPU порядок загрузки семи моделей в один процесс сдвигал оценку до 8 п.п., поэтому финалистов на Xeon сравнивали парами.
 
-```bash
-python bench/paired.py --models bench/models/fp16.bin bench/models/fp16.bin@gptq --manifests ../asr_data/dev_en.tsv ../asr_data/dev_ru.tsv \
-  --hf ../whisper-small --panel bench/panel_dev.tsv --out bench/results/paired/<имя> --compare fp16:fp16+gptq --fallback [--cpu --cpus 8,9,10,11]
-```
-
-Результаты — `bench/results/paired/` (`results.csv`, `compare.txt` с парными интервалами для времени и WER, `runs.tsv`, `meta.json`). На CPU лучше не держать много моделей в одном процессе: в прогоне из 7 моделей последняя загруженная шла на 8 п.п. медленнее, чем в паре. Таблица для слайда — [`slide_table.md`](slide_table.md), таблицы test по устройствам — `bench/tables.py` → `results/test/tables.md`. Выбор конфигурации под бюджет WER по готовым dev-прогонам — `bench/budget.py` → `results/budget.md`. Карты Q4/Q8 по профилю Xeon (профиль, экспорт RTN/GPTQ/C4, WER на A100, пары скорости на Xeon) — `bench/xeon_maps.sh` → `results/xeon_maps/`, `mixed-precision/results/xeon/`. Финальный test (800 записей, финалисты на A100 и Xeon) — `bench/final_test.sh` → `results/final/`; кривая «ускорение от бюджета WER» — `bench/budget_curve.py` → `results/final/budget_curve.png`.
+[Парные замеры на dev](results/paired/) · [Выбор по бюджету WER на dev](results/budget.md) · [Карты по профилю Xeon](../mixed-precision/results/xeon/) · [Первый тест по устройствам](results/test/tables.md)
 
 ## Финальный тест на 800 записях
 

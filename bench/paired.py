@@ -3,12 +3,12 @@
 All models are loaded once per audio context they use and stay in memory. Each call decodes one record. Each variant (model@window)
 first warms up on one record per audio context it will use, then runs N rounds. Within a round every record
 is decoded by every variant back to back; the variant order shifts cyclically each round.
-Run from the repo root on the server, e.g.
+Run from the repo root after bench/run.sh. For its default run directory, an A100 example is:
 
-  python bench/paired.py --models bench/models/fp16.bin bench/models/fp16.bin@mp768 bench/models/fp16.bin@gptq \
+  uv run --no-project python bench/paired.py --models .work/team-bench/models/fp16.bin .work/team-bench/models/fp16.bin@gptq \
       --manifests ../asr_data/dev_en.tsv ../asr_data/dev_ru.tsv --hf ../whisper-small \
-      --panel bench/panel_dev.tsv --out bench/results/paired/gpu_fp16_windows \
-      --compare fp16:fp16+mp768 fp16:fp16+gptq [--cpu --cpus 8,9,10,11] [--fallback]
+      --panel bench/panel_dev.tsv --out .work/team-bench/results/paired/gpu_fp16_windows \
+      --compare fp16:fp16+gptq --fallback
 
 Outputs: runs.tsv (one row per decode: wall, mel/encode/decode/batchd/prompt/sample ms, tokens, fallbacks, text),
 results.csv (per variant and subset, plus "all"), compare.txt, meta.json.

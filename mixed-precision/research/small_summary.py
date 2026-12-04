@@ -110,5 +110,5 @@ def summarize(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=Path("results/m3-small"))
+    parser.add_argument("--out", type=Path, default=Path(".work/small-rerun"))
     summarize(parser.parse_args().out)

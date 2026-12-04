@@ -7,46 +7,46 @@ case $FMT in
   q5_1) SUF=_q5 ;;
   *) echo "unknown format: $FMT" >&2; exit 1 ;;
 esac
-SIZES="20 50 200"
-DATA=../../asr_data
-OUT=../calib/results/ablation_$FMT
-A=A$SUF.bin
-B=B$SUF.bin
+CALIB=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+ROOT=$(dirname "$CALIB")
+RUN=${CALIB_RUN_DIR:-.work/calib}
+[[ $RUN == /* ]] || RUN="$ROOT/$RUN"
+MAIN="$RUN/main"
+RUNTIME="$ROOT/whisper.cpp"
+DATA="$ROOT/../asr_data"
+F16="$RUNTIME/ggml-model.bin"
+A="$MAIN/A$SUF.bin"
+B="$MAIN/B$SUF.bin"
 
-for f in ggml-model.bin "$A" "$B" stats.json stats_dev.npz $DATA/calib.txt $DATA/dev_en.tsv $DATA/dev_ru.tsv; do
+for f in "$F16" "$A" "$B" "$MAIN/stats.json" "$MAIN/stats_dev.npz" "$DATA/calib.txt" "$DATA/dev_en.tsv" "$DATA/dev_ru.tsv"; do
   [ -f "$f" ] || { echo "missing $f" >&2; exit 1; }
 done
-[ "$(wc -l < $DATA/calib.txt)" -eq 200 ] || { echo "calib.txt must have 200 lines" >&2; exit 1; }
-MODEL=$(python -c 'import json; print(json.load(open("stats.json"))["model"])')
-
-rm -rf "$OUT"
-mkdir -p "$OUT"
+[ "$(wc -l < "$DATA/calib.txt")" -eq 200 ] || { echo "calib.txt must have 200 lines" >&2; exit 1; }
+PY=(uv run --no-project python)
+HF=$("${PY[@]}" -c 'import json, sys; print(json.load(open(sys.argv[1]))["model"])' "$MAIN/stats.json")
+OUT="$RUN/ablation_$FMT"
+mkdir "$OUT"
+cd "$OUT"
 
 MODELS=()
 PAIRS=()
-for n in $SIZES; do
-  head -n "$n" $DATA/calib.txt > "calib_$n.txt"
-  python ../calib/collect_stats.py --model "$MODEL" --audio-list "calib_$n.txt" --out "stats_cal$n"
-  python ../calib/npz_to_imatrix.py "stats_cal$n.npz" "stats_cal$n.bin"
-  cp "stats_cal$n.json" "$OUT/"
+for n in 20 50 200; do
+  head -n "$n" "$DATA/calib.txt" > "calib_$n.txt"
+  "${PY[@]}" "$CALIB/collect_stats.py" --model "$HF" --audio-list "calib_$n.txt" --out "stats_cal$n"
+  "${PY[@]}" "$CALIB/npz_to_imatrix.py" "stats_cal$n.npz" "stats_cal$n.bin"
 
   C=C${SUF}_cal$n
-  ./build/bin/whisper-quantize ggml-model.bin "$C.bin" "$FMT" --imatrix "stats_cal$n.bin" > "$C.log" 2>&1
+  "$RUNTIME/build/bin/whisper-quantize" "$F16" "$C.bin" "$FMT" --imatrix "stats_cal$n.bin" > "$C.log" 2>&1
   [ "$(grep -c '\[stats\]' "$C.log")" -eq 192 ] || { echo "$C: expected 192 [stats] tensors, see $C.log" >&2; exit 1; }
-
-  python ../calib/layer_error.py --f16 ggml-model.bin --models "$A" "$B" "$C.bin" \
-    --stats heldout=stats_dev.npz --out "$OUT/layer_cal$n"
-
+  "${PY[@]}" "$CALIB/layer_error.py" --f16 "$F16" --models "$A" "$B" "$C.bin" \
+    --stats "heldout=$MAIN/stats_dev.npz" --out "layer_cal$n"
   MODELS+=("$C.bin")
   PAIRS+=("B$SUF:$C" "A$SUF:$C")
 done
 PAIRS+=("C${SUF}_cal20:C${SUF}_cal200" "C${SUF}_cal50:C${SUF}_cal200")
-
-for mode in gpu gpu_fallback; do
-  EXTRA=()
-  if [ "$mode" = gpu_fallback ]; then EXTRA=(--fallback); fi
-  python ../calib/evaluate.py --cli ./build/bin/whisper-cli --hf ../../whisper-small \
-    --models ggml-model.bin "$A" "$B" "${MODELS[@]}" --compare "${PAIRS[@]}" \
-    --manifests $DATA/dev_en.tsv $DATA/dev_ru.tsv --out "$OUT/$mode" "${EXTRA[@]}"
-done
+sha256sum "$F16" "$A" "$B" "${MODELS[@]}" stats_cal{20,50,200}.bin > sha256.txt
+EVAL=("${PY[@]}" "$CALIB/evaluate.py" --cli "$RUNTIME/build/bin/whisper-cli" --hf "$HF"
+      --models "$F16" "$A" "$B" "${MODELS[@]}" --compare "${PAIRS[@]}" --manifests "$DATA/dev_en.tsv" "$DATA/dev_ru.tsv")
+"${EVAL[@]}" --out gpu
+"${EVAL[@]}" --fallback --out gpu_fallback
 echo "ALL DONE"

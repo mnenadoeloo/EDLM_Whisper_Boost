@@ -146,7 +146,7 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--backend", choices=("cpu", "metal", "cuda"),
                         help="use the target build and record device identity")
-    parser.add_argument("--output", type=Path, default=Path("results/raw"))
+    parser.add_argument("--output", type=Path, default=Path(".work/rerun/raw"))
     parser.add_argument("--overrides", type=Path, help="look for run-specific models here before .work/models")
     parser.add_argument("--pilot", action="store_true", help="measure the first 128 paired test clips per language")
     args = parser.parse_args()

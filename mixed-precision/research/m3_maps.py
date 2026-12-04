@@ -14,7 +14,7 @@ from benchmark import CLI, FLAGS, audio_context, read_jsonl, sha256
 from analyze import write_csv
 
 ARCHIVE = Path("results/m3")
-OUT = Path(os.environ.get("WHISPER_M3_RESULTS", ARCHIVE))
+OUT = Path(os.environ.get("WHISPER_M3_RESULTS", ".work/m3-rerun"))
 RAW = OUT / "raw"
 MODELS = Path(".work/models") if OUT == ARCHIVE else OUT / "models"
 TYPES = ["q4_0", "q5_0", "q8_0"]

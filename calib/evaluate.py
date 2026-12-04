@@ -97,9 +97,6 @@ def transcribe(a, model, rows, window):
     return hyps, seconds, rss, vram, fp, fh
 
 def transcribe_group(a, model, rows, ctx):
-    txts = [Path(r["path"] + ".txt") for r in rows]
-    for t in txts:
-        t.unlink(missing_ok=True)
     cmd = (["taskset", "-c", a.cpus] if a.cpus else []) + [
         a.cli, "-m", model, "-l", rows[0]["lang"], "-t", str(a.threads),
         "-bs", "1", "-bo", "1", "-nt", "-otxt", "-ac", str(ctx)]
@@ -107,14 +104,16 @@ def transcribe_group(a, model, rows, ctx):
         cmd.append("-nf")
     if a.cpu:
         cmd.append("-ng")
-    for r in rows:
-        cmd += ["-f", r["path"]]
-    log, rss, vram = run_cli(cmd, gpu=not a.cpu)
-    missing = [t for t in txts if not t.exists()]
-    assert not missing, f"no output for {len(missing)} files, e.g. {missing[0]}"
-    hyps = [" ".join(t.read_text(encoding="utf-8", errors="replace").split()) for t in txts]
-    for t in txts:
-        t.unlink()
+    with tempfile.TemporaryDirectory() as output_dir:
+        txts = []
+        for i, row in enumerate(rows):
+            prefix = Path(output_dir) / str(i)
+            cmd += ["-f", row["path"], "-of", str(prefix)]
+            txts.append(prefix.with_suffix(".txt"))
+        log, rss, vram = run_cli(cmd, gpu=not a.cpu)
+        missing = [t for t in txts if not t.exists()]
+        assert not missing, f"no output for {len(missing)} files, e.g. {missing[0]}"
+        hyps = [" ".join(t.read_text(encoding="utf-8", errors="replace").split()) for t in txts]
     seconds = (parse_ms(log, "total") - parse_ms(log, "load")) / 1000
     m = re.search(r"fallbacks =\s*(\d+) p /\s*(\d+) h", log)
     assert m, "'fallbacks' line not found in whisper-cli log"
