@@ -1,0 +1,58 @@
+{
+ "args": {
+  "models": [
+   "/home/karasaev.danat/work/EDLM_Whisper_Boost/bench/models/m3_enc1.bin@gptq",
+   "/home/karasaev.danat/work/EDLM_Whisper_Boost/mixed-precision/results/xeon/models/xeon_enc0.bin@gptq"
+  ],
+  "manifests": [
+   "/home/karasaev.danat/work/EDLM_Whisper_Boost/../asr_data/dev_en.tsv",
+   "/home/karasaev.danat/work/EDLM_Whisper_Boost/../asr_data/dev_ru.tsv"
+  ],
+  "panel": "bench/panel_dev25.tsv",
+  "per_subset": 50,
+  "out": "/home/karasaev.danat/work/EDLM_Whisper_Boost/bench/results/xeon_maps/xeon_xeon_enc0",
+  "hf": "/home/karasaev.danat/work/EDLM_Whisper_Boost/../whisper-small",
+  "compare": [
+   "m3_enc1+gptq:xeon_enc0+gptq"
+  ],
+  "runs": 3,
+  "cpu": true,
+  "cpus": "8,9,10,11",
+  "threads": 4,
+  "fallback": true,
+  "runtime": "/home/karasaev.danat/work/EDLM_Whisper_Boost/mixed-precision/.work/whisper.cpp",
+  "build": "build-cuda"
+ },
+ "host": "research-cluster-karasaev-2edanat",
+ "cpu": "x86_64",
+ "gpu": null,
+ "runtime_commit": "4979e04f5dcaccb36057e059bbaed8a2f5288315",
+ "models": {
+  "/home/karasaev.danat/work/EDLM_Whisper_Boost/bench/models/m3_enc1.bin": {
+   "sha256": "1dd2f17e6df1e03fcff626f05bf2de8df3048aab1531e3b1aa19d774dd338122",
+   "mb": 152.2
+  },
+  "/home/karasaev.danat/work/EDLM_Whisper_Boost/mixed-precision/results/xeon/models/xeon_enc0.bin": {
+   "sha256": "5d1805725ab071124e50e7f0dba45fc02dac89048e5a7b8c29b46411dce3ec2f",
+   "mb": 152.2
+  }
+ },
+ "contexts": [
+  "m3_enc1.bin@512",
+  "m3_enc1.bin@1024",
+  "xeon_enc0.bin@512",
+  "xeon_enc0.bin@1024"
+ ],
+ "numa": {
+  "cpu_nodes": [
+   "node0"
+  ],
+  "mems_allowed": "0-1"
+ },
+ "panel": "bench/panel_dev25.tsv",
+ "files": {
+  "dev_en_clean": 25,
+  "dev_en_other": 25,
+  "dev_ru": 25
+ }
+}

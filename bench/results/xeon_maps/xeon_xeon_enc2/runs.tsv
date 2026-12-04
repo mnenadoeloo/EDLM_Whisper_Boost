@@ -1,0 +1,451 @@
+round	pos	variant	subset	id	duration	audio_ctx	wall_ms	mel_ms	sample_ms	encode_ms	decode_ms	batchd_ms	prompt_ms	tokens	fail_p	fail_h	text
+0	0	m3_enc1+gptq	dev_en_clean	6313-66129-0032	1.86	512	812.083	7.32	7.15	737.45	45.35	12.23	0.0	8	0	0	Why don't you move the pony?
+0	1	xeon_enc2+gptq	dev_en_clean	6313-66129-0032	1.86	512	880.963	7.64	6.79	805.52	45.56	12.9	0.0	8	0	0	Why don't you move the pony?
+0	0	m3_enc1+gptq	dev_en_clean	1462-170145-0021	2.555	512	819.338	8.82	6.0	749.47	40.03	12.43	0.0	7	0	0	Alexander flushed angrily.
+0	1	xeon_enc2+gptq	dev_en_clean	1462-170145-0021	2.555	512	807.009	8.8	6.1	737.01	39.65	13.04	0.0	7	0	0	Alexander flushed angrily.
+0	0	m3_enc1+gptq	dev_en_clean	6313-66125-0018	2.955	512	908.575	9.12	9.13	809.31	64.86	13.55	0.0	11	0	0	Lies quickly make fast the line to a tree.
+0	1	xeon_enc2+gptq	dev_en_clean	6313-66125-0018	2.955	512	846.83	9.1	9.2	740.09	61.26	19.29	0.0	11	0	0	Lies quickly make fast the line to a tree.
+0	0	m3_enc1+gptq	dev_en_clean	6295-244435-0003	3.245	512	912.399	9.69	9.8	735.47	141.66	13.18	0.0	12	0	0	Boats put up both from the fort and the shore.
+0	1	xeon_enc2+gptq	dev_en_clean	6295-244435-0003	3.245	512	840.89	9.71	9.92	736.22	69.47	13.01	0.0	12	0	0	Boats put up both from the fort and the shore.
+0	0	m3_enc1+gptq	dev_en_clean	7850-73752-0016	3.59	512	853.224	9.93	11.45	736.73	79.72	12.79	0.0	14	0	0	He might be enchanted, but that was the talisman.
+0	1	xeon_enc2+gptq	dev_en_clean	7850-73752-0016	3.59	512	921.523	10.04	11.45	807.3	77.69	12.48	0.0	14	0	0	He might be enchanted, but that was the talisman.
+0	0	m3_enc1+gptq	dev_en_clean	2035-147960-0004	4.17	512	866.173	10.86	11.41	746.99	80.1	14.23	0.0	14	0	0	It was on one of these gravel beds that I met my adventure.
+0	1	xeon_enc2+gptq	dev_en_clean	2035-147960-0004	4.17	512	922.709	10.97	11.42	732.27	79.25	86.23	0.0	14	0	0	It was on one of these gravel beds that I met my adventure.
+0	0	m3_enc1+gptq	dev_en_clean	7850-73752-0012	4.38	512	854.365	11.06	11.45	735.76	80.79	12.71	0.0	14	0	0	As for his friends, the future must prove his gratitude to them.
+0	1	xeon_enc2+gptq	dev_en_clean	7850-73752-0012	4.38	512	860.847	15.07	11.44	739.87	78.86	13.03	0.0	14	0	0	As for his friends, the future must prove his gratitude to them.
+0	0	m3_enc1+gptq	dev_en_clean	84-121123-0028	4.76	512	998.025	11.65	19.76	808.67	143.22	12.09	0.0	25	0	0	I am going, sir, and I do not hesitate to say that no prayers will be more fervent than mine.
+0	1	xeon_enc2+gptq	dev_en_clean	84-121123-0028	4.76	512	919.792	11.69	19.87	732.6	140.75	12.48	0.0	25	0	0	I am going, sir, and I do not hesitate to say that no prayers will be more fervent than mine.
+0	0	m3_enc1+gptq	dev_en_clean	2035-147961-0013	4.98	512	980.016	11.96	15.3	743.8	181.73	19.02	0.0	19	0	0	Antony his father uncovered one of his long bony legs and rubbed it rhythmically.
+0	1	xeon_enc2+gptq	dev_en_clean	2035-147961-0013	4.98	512	885.165	11.98	15.28	733.63	108.47	13.23	0.0	19	0	0	Antony his father uncovered one of his long bony legs and rubbed it rhythmically.
+0	0	m3_enc1+gptq	dev_en_clean	6241-61946-0004	5.515	512	930.691	12.25	19.7	738.84	144.48	13.0	0.0	25	0	0	We took our way through pour and sparse meadows, which made a desperate effort every year to show a little green.
+0	1	xeon_enc2+gptq	dev_en_clean	6241-61946-0004	5.515	512	993.677	12.44	19.88	806.17	139.49	13.1	0.0	25	0	0	We took our way through pour and sparse meadows, which made a desperate effort every year to show a little green.
+0	0	m3_enc1+gptq	dev_en_clean	6345-64257-0007	5.84	512	894.587	12.97	15.97	735.83	114.41	12.78	0.0	20	0	0	But she knew nobody and wandered alone in the garden, oppressed with something she did not understand.
+0	1	xeon_enc2+gptq	dev_en_clean	6345-64257-0007	5.84	512	962.504	12.98	16.06	804.21	113.87	12.8	0.0	20	0	0	But she knew nobody and wandered alone in the garden, oppressed with something she did not understand.
+0	0	m3_enc1+gptq	dev_en_clean	2277-149896-0013	6.09	512	949.669	13.42	20.96	741.72	157.74	13.17	0.0	26	0	0	He would get one today. It would probably be on his desk when he got back. He would look for it at once.
+0	1	xeon_enc2+gptq	dev_en_clean	2277-149896-0013	6.09	512	1013.962	15.68	20.92	743.03	219.02	12.6	0.0	26	0	0	He would get one today. It would probably be on his desk when he got back. He would look for it at once.
+0	0	m3_enc1+gptq	dev_en_clean	7976-105575-0027	6.675	512	905.493	25.64	15.51	740.26	108.43	12.9	0.0	19	0	0	It required months and great events to make Grant the hero of the army which he afterward became.
+0	1	xeon_enc2+gptq	dev_en_clean	7976-105575-0027	6.675	512	895.195	24.75	15.18	732.96	105.96	13.75	0.0	19	0	0	It required months and great events to make Grant the hero of the army which he afterward became.
+0	0	m3_enc1+gptq	dev_en_clean	3752-4944-0047	6.975	512	1026.612	26.1	21.52	807.08	156.09	13.2	0.0	27	0	0	"Then Captain Burgess cried north, his pale face flushing. ""I tell you the boy's blood will be on your head."""
+0	1	xeon_enc2+gptq	dev_en_clean	3752-4944-0047	6.975	512	938.532	14.34	21.44	734.64	152.4	13.11	0.0	27	0	0	"Then Captain Burgess cried north, his pale face flushing. ""I tell you the boy's blood will be on your head."""
+0	0	m3_enc1+gptq	dev_en_clean	777-126732-0014	7.42	512	1053.103	15.94	25.55	808.87	187.47	12.66	0.0	32	0	0	Don't you think that, if I had not been the optimist I am, I could not have found in fifteen years some means to cut my throat?
+0	1	xeon_enc2+gptq	dev_en_clean	777-126732-0014	7.42	512	975.063	15.01	25.24	737.15	181.73	13.34	0.0	32	0	0	Don't you think that, if I had not been the optimist I am, I could not have found in fifteen years some means to cut my throat?
+0	0	m3_enc1+gptq	dev_en_clean	84-121550-0004	7.965	512	1008.598	16.09	20.46	810.13	146.46	12.82	0.0	25	0	0	Ye are newcomers and because I smile, began she, per adventure in this place elect to human nature for its nest.
+0	1	xeon_enc2+gptq	dev_en_clean	84-121550-0004	7.965	512	943.708	29.22	20.88	732.56	145.34	13.27	0.0	26	0	0	Ye are newcomers, and because I smile, began she, per adventure in this place elect to human nature for its nest.
+0	0	m3_enc1+gptq	dev_en_clean	1993-147965-0006	8.83	512	947.317	31.98	20.14	736.42	143.79	12.38	0.0	25	0	0	He sat still and passive, his head resting against the back of the wooden rocking chair, his hands relaxed upon the arms.
+0	1	xeon_enc2+gptq	dev_en_clean	1993-147965-0006	8.83	512	1003.56	20.85	19.81	807.0	139.82	13.46	0.0	25	0	0	He sat still and passive, his head resting against the back of the wooden rocking chair, his hands relaxed upon the arms.
+0	0	m3_enc1+gptq	dev_en_clean	1673-143397-0012	9.33	512	1001.509	17.58	27.37	736.83	203.63	13.41	0.0	35	0	0	Sixty-eight bishops, twenty-two of metropolitan rank, defended his cause by a modest and temperate protest. They were excluded from the councils of their brethren.
+0	1	xeon_enc2+gptq	dev_en_clean	1673-143397-0012	9.33	512	1076.248	23.97	28.14	808.89	199.5	13.03	0.0	35	0	0	Sixty-eight bishops, twenty-two of metropolitan rank, defended his cause by a modest and temperate protest. They were excluded from the councils of their brethren.
+0	0	m3_enc1+gptq	dev_en_clean	5338-24615-0007	10.08	1024	2544.252	28.36	29.28	2195.25	259.54	23.78	0.0	37	0	0	The house, which seemed to consist of two or three high, narrow and steep-roofed buildings, projecting from each other at right angles, formed one side of the enclosure.
+0	1	xeon_enc2+gptq	dev_en_clean	5338-24615-0007	10.08	1024	2448.018	19.92	29.07	2115.27	252.55	23.38	0.0	37	0	0	The house, which seemed to consist of two or three high, narrow and steep-roofed buildings, projecting from each other at right angles, formed one side of the enclosure.
+0	0	m3_enc1+gptq	dev_en_clean	3752-4944-0027	11.39	1024	2571.419	21.16	35.19	2176.18	318.05	18.14	0.0	45	0	0	Before the two clergymen had got halfway down the steep path that led from the commandant's house to the flat on which the cottages of the doctor and chaplain were built, McElwayne rejoined them.
+0	1	xeon_enc2+gptq	dev_en_clean	3752-4944-0027	11.39	1024	2482.616	21.49	35.11	2097.32	308.5	17.56	0.0	45	0	0	Before the two clergymen had got halfway down the steep path that led from the commandant's house to the flat on which the cottages of the doctor and chaplain were built, McElwain rejoined them.
+0	0	m3_enc1+gptq	dev_en_clean	8297-275156-0013	12.19	1024	2516.335	23.62	27.47	2185.48	248.51	23.32	0.0	35	0	0	But it might, perhaps, be excusable to infer that the marriage had not yet been decided on, and that the Captain's proposals were still waiting for Catherine's reply.
+0	1	xeon_enc2+gptq	dev_en_clean	8297-275156-0013	12.19	1024	2408.695	23.07	27.71	2097.92	239.93	17.45	0.0	35	0	0	But it might, perhaps, be excusable to infer that the marriage had not yet been decided on, and that the Captain's proposals were still waiting for Catherine's reply.
+0	0	m3_enc1+gptq	dev_en_clean	3752-4944-0020	13.485	1024	2686.248	23.75	38.07	2189.51	413.83	18.43	0.0	48	0	0	The Reverend Meekin eyed his clerical brother with horror. The Reverend Meekin was not accustomed to clergymen who wore black neckties, smoked clay pipes, chewed tobacco and drank neat brandy out of tumblers.
+0	1	xeon_enc2+gptq	dev_en_clean	3752-4944-0020	13.485	1024	2524.906	22.93	37.38	2042.36	402.33	17.46	0.0	48	0	0	The Reverend Meekin eyed his clerical brother with horror. The Reverend Meekin was not accustomed to clergymen who wore black neckties, smoked clay pipes, chewed tobacco and drank neat brandy out of tumblers.
+0	0	m3_enc1+gptq	dev_en_clean	5694-64038-0022	15.77	1024	2650.261	26.86	42.82	2174.45	385.81	17.7	0.0	55	0	0	Those old soldiers had long, long ago forgotten about that old law of the long-gone past, but Jim had treasured it up in his memory, lo these many years, and he thought it would serve him now as it had no doubt frequently done in the past.
+0	1	xeon_enc2+gptq	dev_en_clean	5694-64038-0022	15.77	1024	2591.975	40.06	42.81	2111.16	376.39	18.76	0.0	55	0	0	Those old soldiers had long, long ago forgotten about that old law of the long-gone past, but Jim had treasured it up in his memory, lo these many years, and he thought it would serve him now as it had no doubt frequently done in the past.
+0	0	m3_enc1+gptq	dev_en_clean	1988-148538-0000	16.825	1024	2718.443	29.25	49.18	2176.12	442.83	18.25	0.0	63	0	0	In aristocratic communities the people readily give themselves up to bursts of tumultuous and boisterous gaiety which shake off at once the recollection of their privations. The natives of democracies are not fond of being thus violently broken in upon and they never lose sight of their own selves without regret.
+0	1	xeon_enc2+gptq	dev_en_clean	1988-148538-0000	16.825	1024	2650.506	50.88	49.37	2100.96	429.31	17.25	0.0	63	0	0	In aristocratic communities the people readily give themselves up to bursts of tumultuous and boisterous gaiety which shake off at once the recollection of their privations. The natives of democracies are not fond of being thus violently broken in upon and they never lose sight of their own selves without regret.
+0	0	m3_enc1+gptq	dev_en_clean	2086-149220-0011	19.43	1024	2914.814	30.98	59.67	2182.54	621.06	17.77	0.0	76	0	0	The distinguishing mark of the hens was a crest of lamentably scanty growth in these latter days, but so oddly and wickedly analogous to Hepsibus Turban that Phoebe, to the poignant distress of her conscience, but inevitably, was led to fancy a general resemblance betwixt these forlorn bipeds and her respectable relative.
+0	1	xeon_enc2+gptq	dev_en_clean	2086-149220-0011	19.43	1024	2741.432	31.76	59.55	2100.11	518.82	23.22	0.0	76	0	0	The distinguishing mark of the hens was a crest of lamentably scanty growth in these latter days, but so oddly and wickedly analogous to Hepsibus Turban that Phoebe, to the poignant distress of her conscience, but inevitably, was led to fancy a general resemblance betwixt these forlorn bipeds and her respectable relative.
+0	0	m3_enc1+gptq	dev_en_other	1651-136854-0012	1.065	512	802.434	8.06	2.45	743.9	17.06	22.78	0.0	2	0	0	Three.
+0	1	xeon_enc2+gptq	dev_en_other	1651-136854-0012	1.065	512	878.771	7.29	3.6	813.08	11.48	32.75	0.0	1	1	0	3
+0	0	m3_enc1+gptq	dev_en_other	1630-96099-0004	2.345	512	786.894	10.45	3.79	735.25	22.76	12.24	0.0	4	0	0	Idiot triple idiot
+0	1	xeon_enc2+gptq	dev_en_other	1630-96099-0004	2.345	512	787.299	11.22	3.79	734.65	22.2	12.88	0.0	4	0	0	Idiot triple idiot
+0	0	m3_enc1+gptq	dev_en_other	8288-274150-0005	2.715	512	893.918	12.32	7.53	807.24	51.04	13.2	0.0	9	0	0	No. No, not today, sir.
+0	1	xeon_enc2+gptq	dev_en_other	8288-274150-0005	2.715	512	815.614	10.19	7.62	732.5	49.83	12.91	0.0	9	0	0	No. No, not today, sir.
+0	0	m3_enc1+gptq	dev_en_other	6267-65525-0029	3.045	512	799.644	10.52	5.57	734.02	34.25	12.69	0.0	6	0	0	Yours sincerely, Sydney Richmond.
+0	1	xeon_enc2+gptq	dev_en_other	6267-65525-0029	3.045	512	872.51	10.99	5.34	806.5	33.69	13.38	0.0	6	0	0	Yours sincerely, Sydney Richmond.
+0	0	m3_enc1+gptq	dev_en_other	3660-172183-0013	3.215	512	838.239	10.44	9.14	739.92	63.32	12.92	0.0	11	0	0	And he received him, and that not feebly.
+0	1	xeon_enc2+gptq	dev_en_other	3660-172183-0013	3.215	512	902.274	11.82	9.31	805.11	61.25	12.22	0.0	11	0	0	And he received him, and that not feebly.
+0	0	m3_enc1+gptq	dev_en_other	5543-27761-0063	3.28	512	845.18	13.28	9.86	736.37	69.37	13.7	0.0	12	0	0	She eagerly complied with her mother's new wishes.
+0	1	xeon_enc2+gptq	dev_en_other	5543-27761-0063	3.28	512	853.362	11.89	9.87	737.5	67.39	18.76	0.0	12	0	0	She eagerly complied with her mother's new wishes.
+0	0	m3_enc1+gptq	dev_en_other	6455-67804-0027	3.6	512	969.08	19.65	15.43	807.44	110.73	13.26	0.0	19	0	0	She is not as frivolous as she appears to those who don't know her well.
+0	1	xeon_enc2+gptq	dev_en_other	6455-67804-0027	3.6	512	889.197	10.26	15.19	740.25	107.85	13.06	0.0	19	0	0	She is not as frivolous as she appears to those who don't know her well.
+0	0	m3_enc1+gptq	dev_en_other	6841-88291-0011	3.76	512	950.403	11.92	13.21	735.43	174.53	12.72	0.0	14	0	0	Homer, Wooden and old California John rode in among the cattle.
+0	1	xeon_enc2+gptq	dev_en_other	6841-88291-0011	3.76	512	873.786	20.43	11.46	747.92	78.18	13.21	0.0	14	0	0	Homer, Wooden and old California John rode in among the cattle.
+0	0	m3_enc1+gptq	dev_en_other	8288-274162-0013	4.17	512	855.863	11.94	11.37	736.63	80.69	12.63	0.0	14	0	0	Forgive me my dear friend. I was going to ask you that.
+0	1	xeon_enc2+gptq	dev_en_other	8288-274162-0013	4.17	512	925.058	11.84	11.42	807.32	78.23	13.89	0.0	14	0	0	Forgive me my dear friend. I was going to ask you that.
+0	0	m3_enc1+gptq	dev_en_other	8254-84205-0017	4.33	512	849.249	14.73	10.92	734.45	73.53	13.08	0.0	13	0	0	While they show themselves to me, I didn't want them.
+0	1	xeon_enc2+gptq	dev_en_other	8254-84205-0017	4.33	512	983.223	13.27	16.74	823.32	114.04	13.29	0.0	19	0	0	While they show themselves to me, I didn't want them, said Greek Stryli.
+0	0	m3_enc1+gptq	dev_en_other	5849-50964-0005	4.42	512	914.066	14.39	17.85	738.97	126.5	13.73	0.0	22	0	0	"""Come nilly,"" called Mrs. McLaughlin. ""I'm ready. Where's your hat?"""
+0	1	xeon_enc2+gptq	dev_en_other	5849-50964-0005	4.42	512	903.986	11.5	17.52	736.01	123.4	12.97	0.0	22	0	0	"""Come nilly,"" called Mrs. McLaughlin. ""I'm ready. Where's your hat?"""
+0	0	m3_enc1+gptq	dev_en_other	6841-88294-0041	4.52	512	919.57	11.39	10.53	808.67	73.71	12.66	0.0	13	0	0	I went to him at Matio of Antonio Corvis city.
+0	1	xeon_enc2+gptq	dev_en_other	6841-88294-0041	4.52	512	859.61	11.43	12.35	736.4	84.08	12.79	0.0	15	0	0	I went to him at Matio of Antonio Curvis, said he.
+0	0	m3_enc1+gptq	dev_en_other	7641-96670-0026	4.615	512	950.431	11.92	14.61	735.94	172.6	12.77	0.0	17	0	0	As he said this, he saw the eyes of media grow wide as with fear.
+0	1	xeon_enc2+gptq	dev_en_other	7641-96670-0026	4.615	512	868.229	13.28	13.69	731.83	94.42	12.49	0.0	17	0	0	As he said this, he saw the eyes of media grow wide as with fear.
+0	0	m3_enc1+gptq	dev_en_other	7697-105815-0032	5.035	512	884.396	13.09	14.82	736.27	103.32	14.18	0.0	18	0	0	Words are too weak to tell the joy of Christian when he had got back his role.
+0	1	xeon_enc2+gptq	dev_en_other	7697-105815-0032	5.035	512	950.5	12.46	14.51	807.7	100.29	12.96	0.0	18	0	0	Words are too weak to tell the joy of Christian when he had got back his role.
+0	0	m3_enc1+gptq	dev_en_other	7641-96670-0021	5.295	512	924.095	12.35	19.82	735.92	139.37	13.68	0.0	24	0	0	Then I sewed the furrows, not with the seed that the meter gives, but with teeth of a dragon.
+0	1	xeon_enc2+gptq	dev_en_other	7641-96670-0021	5.295	512	989.392	14.4	19.08	805.15	134.72	13.47	0.0	24	0	0	Then I sewed the furrows, not with the seed that the meter gives, but with teeth of a dragon.
+0	0	m3_enc1+gptq	dev_en_other	4831-25894-0029	5.575	512	907.71	16.61	16.0	738.63	118.18	15.7	0.0	20	0	0	She got up early to see if the socks were alright and there she found the most astonishing sight.
+0	1	xeon_enc2+gptq	dev_en_other	4831-25894-0029	5.575	512	965.742	16.56	16.03	808.11	110.27	12.43	0.0	20	0	0	She got up early to see if the socks were alright and there she found the most astonishing sight.
+0	0	m3_enc1+gptq	dev_en_other	1686-142278-0035	6.19	512	926.541	15.33	18.33	744.82	132.67	12.79	0.0	23	0	0	I have gone along with South report that would have roused any mind less torped and cowardly than mine.
+0	1	xeon_enc2+gptq	dev_en_other	1686-142278-0035	6.19	512	986.261	13.47	18.4	735.5	203.16	13.03	0.0	23	0	0	I have gone along with South report that would have roused any mind less torped and cowardly than mine.
+0	0	m3_enc1+gptq	dev_en_other	116-288046-0007	6.78	512	953.996	35.77	18.61	742.19	131.12	18.12	0.0	23	0	0	when Bruno lighted a new torch to increase the light of the world. What was his reward? The steak.
+0	1	xeon_enc2+gptq	dev_en_other	116-288046-0007	6.78	512	922.334	17.78	18.34	741.37	129.05	13.22	0.0	23	0	0	when Bruno lighted a new torch to increase the light of the world. What was his reward? The steak.
+0	0	m3_enc1+gptq	dev_en_other	1585-131718-0053	7.35	512	989.239	14.97	17.76	812.83	127.47	13.6	0.0	22	0	0	He had merely enjoyed the delights of anxious anticipation and the perilous pleasure of factoring Edison's experiments.
+0	1	xeon_enc2+gptq	dev_en_other	1585-131718-0053	7.35	512	922.84	19.86	17.52	741.58	127.71	13.57	0.0	22	0	0	He had merely enjoyed the delights of anxious anticipation and the perilous pleasure of factoring Edison's experiments.
+0	0	m3_enc1+gptq	dev_en_other	7641-96684-0016	8.38	512	1103.088	22.31	28.83	825.75	209.93	13.71	0.0	36	0	0	Edmedus took the man's shriveled hand, and he asked him if he would not take the king's place and go with death that was coming for him.
+0	1	xeon_enc2+gptq	dev_en_other	7641-96684-0016	8.38	512	1006.484	18.28	27.63	739.81	205.05	13.15	0.0	35	0	0	Edmedus took the man's shriveled hand and he asked him if he would not take the king's place and go with death that was coming for him.
+0	0	m3_enc1+gptq	dev_en_other	7697-105815-0016	8.7	512	1146.378	25.04	26.51	880.33	196.14	15.71	0.0	33	0	0	They told Christian that he had no need for care on that score. For long years had made a law and they could prove that it had been so for years.
+0	1	xeon_enc2+gptq	dev_en_other	7697-105815-0016	8.7	512	1091.36	33.45	26.11	829.11	187.46	12.7	0.0	33	0	0	They told Christian that he had no need for care on that score. For long years had made a law and they could prove that it had been so for years.
+0	0	m3_enc1+gptq	dev_en_other	1630-102884-0003	9.36	512	1017.938	20.5	20.67	813.23	148.08	12.64	0.0	26	0	0	Thus it has become more and more evident to me that the ideal of freedom has grown tenuous in the atmosphere of the West.
+0	1	xeon_enc2+gptq	dev_en_other	1630-102884-0003	9.36	512	940.554	18.03	20.67	738.65	146.93	13.61	0.0	26	0	0	Thus it has become more and more evident to me that the ideal of freedom has grown tenuous in the atmosphere of the West.
+0	0	m3_enc1+gptq	dev_en_other	3663-172528-0036	10.745	1024	2520.985	28.79	24.73	2221.1	214.48	23.8	0.0	30	0	0	Then after a short while, the duke came by, whereupon I had myself raised up before his excellency, and he halted.
+0	1	xeon_enc2+gptq	dev_en_other	3663-172528-0036	10.745	1024	2370.983	19.26	23.84	2105.24	201.82	18.15	0.0	30	0	0	Then after a short while, the duke came by, whereupon I had myself raised up before his excellency, and he halted.
+0	0	m3_enc1+gptq	dev_en_other	1686-142278-0033	11.76	1024	2569.583	23.41	28.19	2168.84	328.32	18.2	0.0	36	0	0	If when though art charged with corrupting God's worship, falsifying thy vows, thou pretendest and necessity for it own an order to a continuance in the ministry.
+0	1	xeon_enc2+gptq	dev_en_other	1686-142278-0033	11.76	1024	2439.805	21.59	29.03	2107.84	250.4	23.38	0.0	37	0	0	If when though art charged with corrupting God's worship, falsifying thy vows, though pretendest and necessity, for it own an order to a continuance in the ministry,
+0	0	m3_enc1+gptq	dev_en_other	7601-101622-0002	14.93	1024	2563.165	24.71	33.57	2183.87	300.35	18.13	0.0	43	0	0	And this also was one reason why our King Philip consented to send his son John upon a foreign expedition, that he might take along with him a great number of hot young men who were then in his pay.
+0	1	xeon_enc2+gptq	dev_en_other	7601-101622-0002	14.93	1024	2465.454	25.39	33.95	2094.42	291.19	17.9	0.0	43	0	0	And this also was one reason why our King Philip consented to send his son John upon a foreign expedition, that he might take along with him a great number of hot young men who were then in his pay.
+0	0	m3_enc1+gptq	dev_ru	golos-18753cc38e9f8cdc	2.0	512	819.041	10.68	7.61	733.73	51.04	13.4	0.0	9	0	0	Браво, Орайница!
+0	1	xeon_enc2+gptq	dev_ru	golos-18753cc38e9f8cdc	2.0	512	919.36	7.82	8.23	820.2	53.7	20.79	0.0	9	0	0	Браво, Ораньца!
+0	0	m3_enc1+gptq	dev_ru	golos-cc5d12e0e8c2a1ed	2.223	512	946.731	11.97	21.37	746.81	136.34	24.97	0.0	10	1	0	Это же лайфа, не ли?
+0	1	xeon_enc2+gptq	dev_ru	golos-cc5d12e0e8c2a1ed	2.223	512	1011.23	9.25	22.8	735.27	210.76	28.13	0.0	12	1	0	Это же лайма, а не зима.
+0	0	m3_enc1+gptq	dev_ru	golos-e23d064c4d14b75b	2.376	512	899.72	10.25	17.82	734.69	105.6	25.97	0.0	9	1	0	когда и где найдется твердая
+0	1	xeon_enc2+gptq	dev_ru	golos-e23d064c4d14b75b	2.376	512	903.563	10.03	18.04	744.87	99.97	24.94	0.0	9	1	0	когда и где найдется тверро.
+0	0	m3_enc1+gptq	dev_ru	golos-029c22294766fe44	2.512	512	893.306	10.29	6.8	814.84	45.4	13.41	0.0	8	0	0	Верители не работают сегодня.
+0	1	xeon_enc2+gptq	dev_ru	golos-029c22294766fe44	2.512	512	819.873	8.71	6.87	743.75	44.64	13.4	0.0	8	0	0	Верители не работают сегодня.
+0	0	m3_enc1+gptq	dev_ru	golos-847aeb9cd0fec268	2.655	512	977.086	12.84	9.86	866.41	68.75	16.61	0.0	12	0	0	в конце какого века возник джаз.
+0	1	xeon_enc2+gptq	dev_ru	golos-847aeb9cd0fec268	2.655	512	858.421	11.12	9.87	755.21	67.42	12.21	0.0	12	0	0	в конце какого века возник джаз.
+0	0	m3_enc1+gptq	dev_ru	golos-1988980750bfadc3	2.762	512	843.632	12.63	9.87	737.09	68.64	12.99	0.0	12	0	0	Какая форма управления в ИСГА?
+0	1	xeon_enc2+gptq	dev_ru	golos-1988980750bfadc3	2.762	512	900.128	8.97	9.81	797.44	68.7	12.84	0.0	12	0	0	Какая форма управления в ИРГА?
+0	0	m3_enc1+gptq	dev_ru	golos-bed39e0d4a06872b	2.844	512	828.943	12.7	8.33	734.62	57.34	13.53	0.0	10	0	0	Сбер облачность вечером.
+0	1	xeon_enc2+gptq	dev_ru	golos-bed39e0d4a06872b	2.844	512	914.152	11.2	8.97	819.54	59.32	12.74	0.0	10	0	0	Сбер облачность вечером.
+0	0	m3_enc1+gptq	dev_ru	golos-0a4a984094e687e5	2.922	512	813.343	9.2	6.12	740.98	39.59	12.55	0.0	7	0	0	а она может получить тепло.
+0	1	xeon_enc2+gptq	dev_ru	golos-0a4a984094e687e5	2.922	512	895.645	10.21	6.82	817.81	44.94	13.5	0.0	8	0	0	а она может получить диплом.
+0	0	m3_enc1+gptq	dev_ru	golos-31fadf92f2904a57	3.046	512	821.287	9.84	7.56	736.79	51.89	12.81	0.0	9	0	0	Афина, какие мог ты знаешь?
+0	1	xeon_enc2+gptq	dev_ru	golos-31fadf92f2904a57	3.046	512	814.416	9.5	7.63	731.86	50.25	12.8	0.0	9	0	0	Афина, какие мог ты знаешь?
+0	0	m3_enc1+gptq	dev_ru	golos-375a9dabb2e5a62c	3.176	512	926.343	9.69	9.89	822.01	68.74	13.36	0.0	12	0	0	Сбер почему тропические лесоважные?
+0	1	xeon_enc2+gptq	dev_ru	golos-375a9dabb2e5a62c	3.176	512	838.51	11.0	9.92	735.25	67.26	12.54	0.0	12	0	0	Сбер почему тропические или соважные?
+0	0	m3_enc1+gptq	dev_ru	golos-57c53400ec662e0d	3.321	512	961.008	10.67	15.99	810.1	108.48	13.12	0.0	19	0	0	На завязке насчете по банковской карте последний цифр.
+0	1	xeon_enc2+gptq	dev_ru	golos-57c53400ec662e0d	3.321	512	884.977	10.72	15.52	736.67	106.82	12.83	0.0	19	0	0	На завязке насчете по банковской карте последний цифр.
+0	0	m3_enc1+gptq	dev_ru	golos-d0d2bd4faecf3e79	3.437	512	891.329	12.07	12.97	748.0	91.29	18.8	0.0	16	0	0	Джои, какой инкоголь попечатает Алымова?
+0	1	xeon_enc2+gptq	dev_ru	golos-d0d2bd4faecf3e79	3.437	512	935.636	10.29	12.93	806.34	90.3	13.38	0.0	16	0	0	Джои, какой онкоголь попечатает Алымова?
+0	0	m3_enc1+gptq	dev_ru	golos-00ee113c193b48eb	3.564	512	899.757	10.81	17.0	737.48	118.71	13.2	0.0	19	0	0	Сбир, кинь брату, на телефон трестовый рей.
+0	1	xeon_enc2+gptq	dev_ru	golos-00ee113c193b48eb	3.564	512	992.188	12.65	15.48	846.46	101.32	13.69	0.0	18	0	0	Сбир, кинь брату на телефон тресту в Ли.
+0	0	m3_enc1+gptq	dev_ru	golos-35db59df99cacd95	3.696	512	839.961	12.59	9.31	738.09	63.26	14.1	0.0	11	0	0	где находится дом великого пантифика.
+0	1	xeon_enc2+gptq	dev_ru	golos-35db59df99cacd95	3.696	512	832.017	11.95	9.14	733.15	62.12	13.3	0.0	11	0	0	где находится дом великого пантифика.
+0	0	m3_enc1+gptq	dev_ru	golos-52c593d55ca9d0e4	3.842	512	986.47	10.46	18.23	810.91	131.07	13.38	0.0	23	0	0	Джои, добрый день! Я хотел бы взять критик, можете мне с этим помочь?
+0	1	xeon_enc2+gptq	dev_ru	golos-52c593d55ca9d0e4	3.842	512	903.36	13.6	17.54	734.26	122.82	12.54	0.0	22	0	0	Джой, добрый день! Я хотел бы взять критик, можете мне с этим помочь?
+0	0	m3_enc1+gptq	dev_ru	golos-f7b2b6fa281b37bd	4.007	512	915.076	14.12	9.84	807.21	68.86	12.49	0.0	12	0	0	Джой, переведи мужу на карту 900.
+0	1	xeon_enc2+gptq	dev_ru	golos-f7b2b6fa281b37bd	4.007	512	841.981	10.77	10.07	734.29	71.71	12.8	0.0	12	0	0	Джой, переведи мужу на карту 900.
+0	0	m3_enc1+gptq	dev_ru	golos-95c81cb24b587879	4.162	512	842.26	12.87	9.87	735.53	68.84	12.62	0.0	12	0	0	Сколько еще времени это будет, дитенька?
+0	1	xeon_enc2+gptq	dev_ru	golos-95c81cb24b587879	4.162	512	897.9	11.09	8.45	807.34	56.16	12.13	0.0	10	0	0	Сколько еще времени там будет дитника?
+0	0	m3_enc1+gptq	dev_ru	golos-b71fc5df85629a41	4.319	512	914.78	12.11	18.65	736.11	131.21	13.97	0.0	23	0	0	Теперь веб-сайт 10 наиболее разыскиван ФВР беглецов.
+0	1	xeon_enc2+gptq	dev_ru	golos-b71fc5df85629a41	4.319	512	976.749	12.99	17.46	807.42	123.02	13.25	0.0	21	0	0	Теперь Webstay 10 наиболее разыскиван ФВР беглецов.
+0	0	m3_enc1+gptq	dev_ru	golos-0c4bedc5ab839456	4.571	512	948.194	16.1	21.64	740.38	154.47	12.93	0.0	27	0	0	Теперь зашло в мобильное приложение, не вижу свою карту. Пожалуйста, помогите почему-то.
+0	1	xeon_enc2+gptq	dev_ru	golos-0c4bedc5ab839456	4.571	512	1007.449	11.67	21.32	733.72	225.07	13.23	0.0	27	0	0	Теперь зашла в мобильное приложение, не вижу свою карту. Пожалуйста, помогите почему-то.
+0	0	m3_enc1+gptq	dev_ru	golos-bc155532ca5aca32	4.784	512	914.079	11.43	18.46	734.81	132.42	14.14	0.0	23	0	0	"Найдем не фильм под названием ""Техасская резня бензопилой""."
+0	1	xeon_enc2+gptq	dev_ru	golos-bc155532ca5aca32	4.784	512	910.89	19.67	17.48	734.26	123.46	13.42	0.0	22	0	0	Найдем не фильм под названием Техасская резня бензопилой.
+0	0	m3_enc1+gptq	dev_ru	golos-c92d6a43f26d92bf	4.981	512	951.36	15.31	13.71	810.53	96.05	13.15	0.0	17	0	0	Сбирь, какая комиссия за перевод или оплату?
+0	1	xeon_enc2+gptq	dev_ru	golos-c92d6a43f26d92bf	4.981	512	870.274	12.04	13.68	734.31	94.77	12.9	0.0	17	0	0	Сбирь, какая комиссия за перевод или оплату?
+0	0	m3_enc1+gptq	dev_ru	golos-72710c839f845fe2	5.36	512	948.555	13.35	14.15	734.42	171.46	12.59	0.0	17	0	0	Сбирь, какая погода понедельник в душе?
+0	1	xeon_enc2+gptq	dev_ru	golos-72710c839f845fe2	5.36	512	869.74	12.13	13.72	732.59	95.48	13.27	0.0	17	0	0	Сбирь, какая погода понедельник в душе?
+0	0	m3_enc1+gptq	dev_ru	golos-5c8d8a737b846488	6.018	512	854.239	15.54	10.57	737.68	74.54	13.37	0.0	13	0	0	Афина, где поблизости находится банкомат?
+0	1	xeon_enc2+gptq	dev_ru	golos-5c8d8a737b846488	6.018	512	920.735	17.01	10.62	806.19	72.49	12.02	0.0	13	0	0	Афина, где поблизости находится банкомат?
+0	0	m3_enc1+gptq	dev_ru	golos-5199b4b44aea704b	6.743	512	919.65	18.98	17.88	736.93	130.06	13.2	0.0	22	0	0	Афина, запиши меня на новый маникюр и пяти кюр.
+0	1	xeon_enc2+gptq	dev_ru	golos-5199b4b44aea704b	6.743	512	988.968	25.89	17.56	806.31	123.24	13.57	0.0	22	0	0	Афина, запиши меня на новый маникюр и пяти кюр.
+0	0	m3_enc1+gptq	dev_ru	golos-a0b152e0046a60e2	8.05	512	921.165	17.62	18.21	735.99	133.12	13.62	0.0	23	0	0	Салют, мне нужно на завтрашний вечер забронировать столик в кафе.
+0	1	xeon_enc2+gptq	dev_ru	golos-a0b152e0046a60e2	8.05	512	1006.027	16.24	18.3	747.27	209.43	12.17	0.0	23	0	0	Салют, мне нужно на завтрашний вечер забронировать столик в кафе.
+1	0	xeon_enc2+gptq	dev_en_clean	6313-66129-0032	1.86	512	832.96	9.61	6.87	756.34	44.74	12.87	0.0	8	0	0	Why don't you move the pony?
+1	1	m3_enc1+gptq	dev_en_clean	6313-66129-0032	1.86	512	810.955	7.92	6.79	734.54	46.07	13.27	0.0	8	0	0	Why don't you move the pony?
+1	0	xeon_enc2+gptq	dev_en_clean	1462-170145-0021	2.555	512	881.655	9.64	6.26	811.52	39.38	12.53	0.0	7	0	0	Alexander flushed angrily.
+1	1	m3_enc1+gptq	dev_en_clean	1462-170145-0021	2.555	512	808.39	11.51	5.93	736.64	39.83	12.13	0.0	7	0	0	Alexander flushed angrily.
+1	0	xeon_enc2+gptq	dev_en_clean	6313-66125-0018	2.955	512	905.655	11.43	9.15	733.65	134.94	13.96	0.0	11	0	0	Lies quickly make fast the line to a tree.
+1	1	m3_enc1+gptq	dev_en_clean	6313-66125-0018	2.955	512	836.013	12.39	9.58	735.27	63.34	13.04	0.0	11	0	0	Lies quickly make fast the line to a tree.
+1	0	xeon_enc2+gptq	dev_en_clean	6295-244435-0003	3.245	512	835.84	9.82	9.92	732.65	67.17	13.73	0.0	12	0	0	Boats put up both from the fort and the shore.
+1	1	m3_enc1+gptq	dev_en_clean	6295-244435-0003	3.245	512	917.769	13.41	10.02	809.18	69.7	12.98	0.0	12	0	0	Boats put up both from the fort and the shore.
+1	0	xeon_enc2+gptq	dev_en_clean	7850-73752-0016	3.59	512	858.133	11.9	11.44	741.37	78.21	12.64	0.0	14	0	0	He might be enchanted, but that was the talisman.
+1	1	m3_enc1+gptq	dev_en_clean	7850-73752-0016	3.59	512	853.919	13.59	11.48	733.88	79.49	13.07	0.0	14	0	0	He might be enchanted, but that was the talisman.
+1	0	xeon_enc2+gptq	dev_en_clean	2035-147960-0004	4.17	512	939.593	10.94	11.46	823.75	78.46	12.42	0.0	14	0	0	It was on one of these gravel beds that I met my adventure.
+1	1	m3_enc1+gptq	dev_en_clean	2035-147960-0004	4.17	512	855.337	13.24	11.38	735.46	80.44	12.41	0.0	14	0	0	It was on one of these gravel beds that I met my adventure.
+1	0	xeon_enc2+gptq	dev_en_clean	7850-73752-0012	4.38	512	928.507	13.02	11.75	809.8	78.56	12.85	0.0	14	0	0	As for his friends, the future must prove his gratitude to them.
+1	1	m3_enc1+gptq	dev_en_clean	7850-73752-0012	4.38	512	855.426	12.72	11.38	735.75	80.24	12.72	0.0	14	0	0	As for his friends, the future must prove his gratitude to them.
+1	0	xeon_enc2+gptq	dev_en_clean	84-121123-0028	4.76	512	925.923	13.19	19.83	735.16	141.3	13.81	0.0	25	0	0	I am going, sir, and I do not hesitate to say that no prayers will be more fervent than mine.
+1	1	m3_enc1+gptq	dev_en_clean	84-121123-0028	4.76	512	999.344	11.67	19.78	809.67	143.7	12.11	0.0	25	0	0	I am going, sir, and I do not hesitate to say that no prayers will be more fervent than mine.
+1	0	xeon_enc2+gptq	dev_en_clean	2035-147961-0013	4.98	512	886.113	15.68	15.27	732.17	106.76	13.65	0.0	19	0	0	Antony his father uncovered one of his long bony legs and rubbed it rhythmically.
+1	1	m3_enc1+gptq	dev_en_clean	2035-147961-0013	4.98	512	973.123	13.38	15.16	818.43	110.21	13.34	0.0	19	0	0	Antony his father uncovered one of his long bony legs and rubbed it rhythmically.
+1	0	xeon_enc2+gptq	dev_en_clean	6241-61946-0004	5.515	512	943.423	12.45	20.01	740.27	144.21	18.82	0.0	25	0	0	We took our way through pour and sparse meadows, which made a desperate effort every year to show a little green.
+1	1	m3_enc1+gptq	dev_en_clean	6241-61946-0004	5.515	512	1007.374	12.77	19.8	739.35	219.98	12.84	0.0	25	0	0	We took our way through pour and sparse meadows, which made a desperate effort every year to show a little green.
+1	0	xeon_enc2+gptq	dev_en_clean	6345-64257-0007	5.84	512	899.366	16.34	16.22	738.54	112.56	13.15	0.0	20	0	0	But she knew nobody and wandered alone in the garden, oppressed with something she did not understand.
+1	1	m3_enc1+gptq	dev_en_clean	6345-64257-0007	5.84	512	896.832	14.17	15.94	735.54	115.33	13.31	0.0	20	0	0	But she knew nobody and wandered alone in the garden, oppressed with something she did not understand.
+1	0	xeon_enc2+gptq	dev_en_clean	2277-149896-0013	6.09	512	1001.181	13.44	20.42	807.24	145.05	12.49	0.0	26	0	0	He would get one today. It would probably be on his desk when he got back. He would look for it at once.
+1	1	m3_enc1+gptq	dev_en_clean	2277-149896-0013	6.09	512	949.65	23.69	20.55	738.5	150.64	13.69	0.0	26	0	0	He would get one today. It would probably be on his desk when he got back. He would look for it at once.
+1	0	xeon_enc2+gptq	dev_en_clean	7976-105575-0027	6.675	512	956.236	14.71	15.27	805.86	105.38	12.45	0.0	19	0	0	It required months and great events to make Grant the hero of the army which he afterward became.
+1	1	m3_enc1+gptq	dev_en_clean	7976-105575-0027	6.675	512	898.397	14.29	15.25	745.0	108.36	12.86	0.0	19	0	0	It required months and great events to make Grant the hero of the army which he afterward became.
+1	0	xeon_enc2+gptq	dev_en_clean	3752-4944-0047	6.975	512	1010.576	15.84	21.51	734.27	223.71	12.88	0.0	27	0	0	"Then Captain Burgess cried north, his pale face flushing. ""I tell you the boy's blood will be on your head."""
+1	1	m3_enc1+gptq	dev_en_clean	3752-4944-0047	6.975	512	967.971	36.24	21.83	739.91	155.11	12.42	0.0	27	0	0	"Then Captain Burgess cried north, his pale face flushing. ""I tell you the boy's blood will be on your head."""
+1	0	xeon_enc2+gptq	dev_en_clean	777-126732-0014	7.42	512	970.187	18.15	25.21	732.71	179.29	12.46	0.0	32	0	0	Don't you think that, if I had not been the optimist I am, I could not have found in fifteen years some means to cut my throat?
+1	1	m3_enc1+gptq	dev_en_clean	777-126732-0014	7.42	512	1066.304	15.81	25.08	816.58	182.61	18.09	0.0	32	0	0	Don't you think that, if I had not been the optimist I am, I could not have found in fifteen years some means to cut my throat?
+1	0	xeon_enc2+gptq	dev_en_clean	84-121550-0004	7.965	512	941.434	25.0	20.8	734.38	145.35	13.35	0.0	26	0	0	Ye are newcomers, and because I smile, began she, per adventure in this place elect to human nature for its nest.
+1	1	m3_enc1+gptq	dev_en_clean	84-121550-0004	7.965	512	1017.296	23.53	19.8	814.85	143.84	12.68	0.0	25	0	0	Ye are newcomers and because I smile, began she, per adventure in this place elect to human nature for its nest.
+1	0	xeon_enc2+gptq	dev_en_clean	1993-147965-0006	8.83	512	929.251	19.07	19.87	733.99	140.68	13.08	0.0	25	0	0	He sat still and passive, his head resting against the back of the wooden rocking chair, his hands relaxed upon the arms.
+1	1	m3_enc1+gptq	dev_en_clean	1993-147965-0006	8.83	512	1022.128	17.64	20.42	744.9	221.93	14.66	0.0	25	0	0	He sat still and passive, his head resting against the back of the wooden rocking chair, his hands relaxed upon the arms.
+1	0	xeon_enc2+gptq	dev_en_clean	1673-143397-0012	9.33	512	1006.955	24.37	28.25	740.9	196.62	14.22	0.0	35	0	0	Sixty-eight bishops, twenty-two of metropolitan rank, defended his cause by a modest and temperate protest. They were excluded from the councils of their brethren.
+1	1	m3_enc1+gptq	dev_en_clean	1673-143397-0012	9.33	512	1001.837	22.25	27.95	735.21	200.36	13.39	0.0	35	0	0	Sixty-eight bishops, twenty-two of metropolitan rank, defended his cause by a modest and temperate protest. They were excluded from the councils of their brethren.
+1	0	xeon_enc2+gptq	dev_en_clean	5338-24615-0007	10.08	1024	2438.751	19.5	29.53	2106.6	251.87	23.28	0.0	37	0	0	The house, which seemed to consist of two or three high, narrow and steep-roofed buildings, projecting from each other at right angles, formed one side of the enclosure.
+1	1	m3_enc1+gptq	dev_en_clean	5338-24615-0007	10.08	1024	2589.898	21.06	29.25	2248.08	259.43	23.85	0.0	37	0	0	The house, which seemed to consist of two or three high, narrow and steep-roofed buildings, projecting from each other at right angles, formed one side of the enclosure.
+1	0	xeon_enc2+gptq	dev_en_clean	3752-4944-0027	11.39	1024	2486.311	20.1	35.28	2101.94	307.52	18.81	0.0	45	0	0	Before the two clergymen had got halfway down the steep path that led from the commandant's house to the flat on which the cottages of the doctor and chaplain were built, McElwain rejoined them.
+1	1	m3_enc1+gptq	dev_en_clean	3752-4944-0027	11.39	1024	2577.345	21.13	35.39	2177.96	322.53	17.85	0.0	45	0	0	Before the two clergymen had got halfway down the steep path that led from the commandant's house to the flat on which the cottages of the doctor and chaplain were built, McElwayne rejoined them.
+1	0	xeon_enc2+gptq	dev_en_clean	8297-275156-0013	12.19	1024	2423.811	32.75	27.51	2103.98	239.08	17.9	0.0	35	0	0	But it might, perhaps, be excusable to infer that the marriage had not yet been decided on, and that the Captain's proposals were still waiting for Catherine's reply.
+1	1	m3_enc1+gptq	dev_en_clean	8297-275156-0013	12.19	1024	2491.359	21.24	27.62	2177.43	244.08	18.4	0.0	35	0	0	But it might, perhaps, be excusable to infer that the marriage had not yet been decided on, and that the Captain's proposals were still waiting for Catherine's reply.
+1	0	xeon_enc2+gptq	dev_en_clean	3752-4944-0020	13.485	1024	2512.583	34.96	37.51	2093.96	325.81	17.68	0.0	48	0	0	The Reverend Meekin eyed his clerical brother with horror. The Reverend Meekin was not accustomed to clergymen who wore black neckties, smoked clay pipes, chewed tobacco and drank neat brandy out of tumblers.
+1	1	m3_enc1+gptq	dev_en_clean	3752-4944-0020	13.485	1024	2663.633	34.7	37.82	2235.1	335.31	18.26	0.0	48	0	0	The Reverend Meekin eyed his clerical brother with horror. The Reverend Meekin was not accustomed to clergymen who wore black neckties, smoked clay pipes, chewed tobacco and drank neat brandy out of tumblers.
+1	0	xeon_enc2+gptq	dev_en_clean	5694-64038-0022	15.77	1024	2600.528	48.15	43.38	2095.23	393.16	17.98	0.0	55	0	0	Those old soldiers had long, long ago forgotten about that old law of the long-gone past, but Jim had treasured it up in his memory, lo these many years, and he thought it would serve him now as it had no doubt frequently done in the past.
+1	1	m3_enc1+gptq	dev_en_clean	5694-64038-0022	15.77	1024	2648.239	28.78	42.75	2170.46	385.6	18.04	0.0	55	0	0	Those old soldiers had long, long ago forgotten about that old law of the long-gone past, but Jim had treasured it up in his memory, lo these many years, and he thought it would serve him now as it had no doubt frequently done in the past.
+1	0	xeon_enc2+gptq	dev_en_clean	1988-148538-0000	16.825	1024	2639.041	28.77	49.3	2106.87	429.57	17.49	0.0	63	0	0	In aristocratic communities the people readily give themselves up to bursts of tumultuous and boisterous gaiety which shake off at once the recollection of their privations. The natives of democracies are not fond of being thus violently broken in upon and they never lose sight of their own selves without regret.
+1	1	m3_enc1+gptq	dev_en_clean	1988-148538-0000	16.825	1024	2734.805	33.49	49.91	2185.55	445.11	18.04	0.0	63	0	0	In aristocratic communities the people readily give themselves up to bursts of tumultuous and boisterous gaiety which shake off at once the recollection of their privations. The natives of democracies are not fond of being thus violently broken in upon and they never lose sight of their own selves without regret.
+1	0	xeon_enc2+gptq	dev_en_clean	2086-149220-0011	19.43	1024	2796.198	30.33	59.51	2093.31	592.84	17.51	0.0	76	0	0	The distinguishing mark of the hens was a crest of lamentably scanty growth in these latter days, but so oddly and wickedly analogous to Hepsibus Turban that Phoebe, to the poignant distress of her conscience, but inevitably, was led to fancy a general resemblance betwixt these forlorn bipeds and her respectable relative.
+1	1	m3_enc1+gptq	dev_en_clean	2086-149220-0011	19.43	1024	2855.932	48.46	58.89	2192.49	535.29	18.12	0.0	76	0	0	The distinguishing mark of the hens was a crest of lamentably scanty growth in these latter days, but so oddly and wickedly analogous to Hepsibus Turban that Phoebe, to the poignant distress of her conscience, but inevitably, was led to fancy a general resemblance betwixt these forlorn bipeds and her respectable relative.
+1	0	xeon_enc2+gptq	dev_en_other	1651-136854-0012	1.065	512	788.586	7.91	3.66	735.09	11.46	25.2	0.0	1	1	0	3
+1	1	m3_enc1+gptq	dev_en_other	1651-136854-0012	1.065	512	856.026	7.32	2.38	818.74	11.77	13.25	0.0	2	0	0	Three.
+1	0	xeon_enc2+gptq	dev_en_other	1630-96099-0004	2.345	512	800.167	9.88	3.75	737.46	22.37	18.9	0.0	4	0	0	Idiot triple idiot
+1	1	m3_enc1+gptq	dev_en_other	1630-96099-0004	2.345	512	785.028	9.54	3.79	733.82	22.79	12.71	0.0	4	0	0	Idiot triple idiot
+1	0	xeon_enc2+gptq	dev_en_other	8288-274150-0005	2.715	512	892.937	12.48	7.71	807.98	49.72	12.7	0.0	9	0	0	No. No, not today, sir.
+1	1	m3_enc1+gptq	dev_en_other	8288-274150-0005	2.715	512	820.573	11.58	7.6	733.93	51.17	13.71	0.0	9	0	0	No. No, not today, sir.
+1	0	xeon_enc2+gptq	dev_en_other	6267-65525-0029	3.045	512	869.386	10.83	5.32	731.37	33.72	85.79	0.0	6	0	0	Yours sincerely, Sydney Richmond.
+1	1	m3_enc1+gptq	dev_en_other	6267-65525-0029	3.045	512	800.261	9.73	5.32	735.36	34.42	12.86	0.0	6	0	0	Yours sincerely, Sydney Richmond.
+1	0	xeon_enc2+gptq	dev_en_other	3660-172183-0013	3.215	512	834.412	9.67	9.16	732.5	68.27	12.46	0.0	11	0	0	And he received him, and that not feebly.
+1	1	m3_enc1+gptq	dev_en_other	3660-172183-0013	3.215	512	903.77	9.75	9.19	807.4	62.51	12.33	0.0	11	0	0	And he received him, and that not feebly.
+1	0	xeon_enc2+gptq	dev_en_other	5543-27761-0063	3.28	512	836.916	10.67	9.83	732.38	68.1	13.32	0.0	12	0	0	She eagerly complied with her mother's new wishes.
+1	1	m3_enc1+gptq	dev_en_other	5543-27761-0063	3.28	512	840.651	11.18	9.9	734.94	68.54	13.51	0.0	12	0	0	She eagerly complied with her mother's new wishes.
+1	0	xeon_enc2+gptq	dev_en_other	6455-67804-0027	3.6	512	948.57	12.9	15.28	797.71	106.24	14.09	0.0	19	0	0	She is not as frivolous as she appears to those who don't know her well.
+1	1	m3_enc1+gptq	dev_en_other	6455-67804-0027	3.6	512	887.906	12.09	15.72	736.09	108.6	13.02	0.0	19	0	0	She is not as frivolous as she appears to those who don't know her well.
+1	0	xeon_enc2+gptq	dev_en_other	6841-88291-0011	3.76	512	926.104	11.98	11.7	808.21	78.27	13.37	0.0	14	0	0	Homer, Wooden and old California John rode in among the cattle.
+1	1	m3_enc1+gptq	dev_en_other	6841-88291-0011	3.76	512	856.712	13.74	11.71	734.71	80.49	13.44	0.0	14	0	0	Homer, Wooden and old California John rode in among the cattle.
+1	0	xeon_enc2+gptq	dev_en_other	8288-274162-0013	4.17	512	925.26	12.32	11.44	732.85	153.89	12.21	0.0	14	0	0	Forgive me my dear friend. I was going to ask you that.
+1	1	m3_enc1+gptq	dev_en_other	8288-274162-0013	4.17	512	862.307	12.07	11.58	742.53	80.2	13.35	0.0	14	0	0	Forgive me my dear friend. I was going to ask you that.
+1	0	xeon_enc2+gptq	dev_en_other	8254-84205-0017	4.33	512	892.79	23.42	15.18	731.7	106.87	13.24	0.0	19	0	0	While they show themselves to me, I didn't want them, said Greek Stryli.
+1	1	m3_enc1+gptq	dev_en_other	8254-84205-0017	4.33	512	926.09	12.62	10.52	813.47	74.08	13.02	0.0	13	0	0	While they show themselves to me, I didn't want them.
+1	0	xeon_enc2+gptq	dev_en_other	5849-50964-0005	4.42	512	908.196	15.99	17.53	735.9	123.07	13.31	0.0	22	0	0	"""Come nilly,"" called Mrs. McLaughlin. ""I'm ready. Where's your hat?"""
+1	1	m3_enc1+gptq	dev_en_other	5849-50964-0005	4.42	512	977.137	11.15	17.45	808.15	125.36	12.39	0.0	22	0	0	"""Come nilly,"" called Mrs. McLaughlin. ""I'm ready. Where's your hat?"""
+1	0	xeon_enc2+gptq	dev_en_other	6841-88294-0041	4.52	512	856.681	12.65	12.18	732.3	84.53	12.65	0.0	15	0	0	I went to him at Matio of Antonio Curvis, said he.
+1	1	m3_enc1+gptq	dev_en_other	6841-88294-0041	4.52	512	922.89	11.77	10.69	734.31	151.06	12.66	0.0	13	0	0	I went to him at Matio of Antonio Corvis city.
+1	0	xeon_enc2+gptq	dev_en_other	7641-96670-0026	4.615	512	870.255	12.74	13.72	733.44	95.08	12.91	0.0	17	0	0	As he said this, he saw the eyes of media grow wide as with fear.
+1	1	m3_enc1+gptq	dev_en_other	7641-96670-0026	4.615	512	885.123	14.24	13.58	744.97	96.92	12.83	0.0	17	0	0	As he said this, he saw the eyes of media grow wide as with fear.
+1	0	xeon_enc2+gptq	dev_en_other	7697-105815-0032	5.035	512	964.283	13.14	14.49	815.93	105.65	12.67	0.0	18	0	0	Words are too weak to tell the joy of Christian when he had got back his role.
+1	1	m3_enc1+gptq	dev_en_other	7697-105815-0032	5.035	512	886.473	12.57	14.44	740.3	102.69	13.88	0.0	18	0	0	Words are too weak to tell the joy of Christian when he had got back his role.
+1	0	xeon_enc2+gptq	dev_en_other	7641-96670-0021	5.295	512	990.233	14.42	19.1	806.06	135.28	12.78	0.0	24	0	0	Then I sewed the furrows, not with the seed that the meter gives, but with teeth of a dragon.
+1	1	m3_enc1+gptq	dev_en_other	7641-96670-0021	5.295	512	922.47	13.7	18.99	737.67	136.82	12.67	0.0	24	0	0	Then I sewed the furrows, not with the seed that the meter gives, but with teeth of a dragon.
+1	0	xeon_enc2+gptq	dev_en_other	4831-25894-0029	5.575	512	891.694	13.61	15.95	735.52	111.24	12.8	0.0	20	0	0	She got up early to see if the socks were alright and there she found the most astonishing sight.
+1	1	m3_enc1+gptq	dev_en_other	4831-25894-0029	5.575	512	994.509	13.61	16.21	834.52	115.07	12.44	0.0	20	0	0	She got up early to see if the socks were alright and there she found the most astonishing sight.
+1	0	xeon_enc2+gptq	dev_en_other	1686-142278-0035	6.19	512	913.517	15.64	18.43	733.0	131.2	12.85	0.0	23	0	0	I have gone along with South report that would have roused any mind less torped and cowardly than mine.
+1	1	m3_enc1+gptq	dev_en_other	1686-142278-0035	6.19	512	988.643	14.13	18.39	809.22	131.29	13.16	0.0	23	0	0	I have gone along with South report that would have roused any mind less torped and cowardly than mine.
+1	0	xeon_enc2+gptq	dev_en_other	116-288046-0007	6.78	512	909.177	14.13	18.25	732.73	128.31	13.35	0.0	23	0	0	when Bruno lighted a new torch to increase the light of the world. What was his reward? The steak.
+1	1	m3_enc1+gptq	dev_en_other	116-288046-0007	6.78	512	1012.83	17.75	18.28	818.64	132.06	18.08	0.0	23	0	0	when Bruno lighted a new torch to increase the light of the world. What was his reward? The steak.
+1	0	xeon_enc2+gptq	dev_en_other	1585-131718-0053	7.35	512	905.831	15.92	17.57	733.3	123.28	13.17	0.0	22	0	0	He had merely enjoyed the delights of anxious anticipation and the perilous pleasure of factoring Edison's experiments.
+1	1	m3_enc1+gptq	dev_en_other	1585-131718-0053	7.35	512	997.492	19.97	17.76	737.81	206.79	12.68	0.0	22	0	0	He had merely enjoyed the delights of anxious anticipation and the perilous pleasure of factoring Edison's experiments.
+1	0	xeon_enc2+gptq	dev_en_other	7641-96684-0016	8.38	512	994.807	17.39	27.78	732.31	202.1	12.84	0.0	35	0	0	Edmedus took the man's shriveled hand and he asked him if he would not take the king's place and go with death that was coming for him.
+1	1	m3_enc1+gptq	dev_en_other	7641-96684-0016	8.38	512	1006.604	18.65	28.15	738.01	206.71	12.47	0.0	36	0	0	Edmedus took the man's shriveled hand, and he asked him if he would not take the king's place and go with death that was coming for him.
+1	0	xeon_enc2+gptq	dev_en_other	7697-105815-0016	8.7	512	1057.28	23.69	25.94	807.7	184.74	12.61	0.0	33	0	0	They told Christian that he had no need for care on that score. For long years had made a law and they could prove that it had been so for years.
+1	1	m3_enc1+gptq	dev_en_other	7697-105815-0016	8.7	512	998.959	25.8	25.93	742.5	187.81	14.31	0.0	33	0	0	They told Christian that he had no need for care on that score. For long years had made a law and they could prove that it had been so for years.
+1	0	xeon_enc2+gptq	dev_en_other	1630-102884-0003	9.36	512	1010.119	19.72	20.61	808.82	145.76	12.82	0.0	26	0	0	Thus it has become more and more evident to me that the ideal of freedom has grown tenuous in the atmosphere of the West.
+1	1	m3_enc1+gptq	dev_en_other	1630-102884-0003	9.36	512	944.576	25.16	20.55	735.23	147.48	13.76	0.0	26	0	0	Thus it has become more and more evident to me that the ideal of freedom has grown tenuous in the atmosphere of the West.
+1	0	xeon_enc2+gptq	dev_en_other	3663-172528-0036	10.745	1024	2370.782	28.55	23.77	2095.35	202.79	17.83	0.0	30	0	0	Then after a short while, the duke came by, whereupon I had myself raised up before his excellency, and he halted.
+1	1	m3_enc1+gptq	dev_en_other	3663-172528-0036	10.745	1024	2549.574	19.36	23.71	2190.79	283.84	23.72	0.0	30	0	0	Then after a short while, the duke came by, whereupon I had myself raised up before his excellency, and he halted.
+1	0	xeon_enc2+gptq	dev_en_other	1686-142278-0033	11.76	1024	2421.454	22.55	29.42	2024.19	324.56	18.02	0.0	37	0	0	If when though art charged with corrupting God's worship, falsifying thy vows, though pretendest and necessity, for it own an order to a continuance in the ministry,
+1	1	m3_enc1+gptq	dev_en_other	1686-142278-0033	11.76	1024	2513.886	20.87	28.84	2188.11	255.11	18.52	0.0	36	0	0	If when though art charged with corrupting God's worship, falsifying thy vows, thou pretendest and necessity for it own an order to a continuance in the ministry.
+1	0	xeon_enc2+gptq	dev_en_other	7601-101622-0002	14.93	1024	2470.283	26.82	33.55	2100.3	289.46	17.66	0.0	43	0	0	And this also was one reason why our King Philip consented to send his son John upon a foreign expedition, that he might take along with him a great number of hot young men who were then in his pay.
+1	1	m3_enc1+gptq	dev_en_other	7601-101622-0002	14.93	1024	2610.685	28.22	34.13	2218.59	309.34	17.81	0.0	43	0	0	And this also was one reason why our King Philip consented to send his son John upon a foreign expedition, that he might take along with him a great number of hot young men who were then in his pay.
+1	0	xeon_enc2+gptq	dev_ru	golos-18753cc38e9f8cdc	2.0	512	813.102	8.66	7.78	731.32	50.64	12.31	0.0	9	0	0	Браво, Ораньца!
+1	1	m3_enc1+gptq	dev_ru	golos-18753cc38e9f8cdc	2.0	512	889.513	7.83	7.71	807.79	50.96	12.8	0.0	9	0	0	Браво, Орайница!
+1	0	xeon_enc2+gptq	dev_ru	golos-cc5d12e0e8c2a1ed	2.223	512	935.226	9.55	23.05	731.51	140.14	26.15	0.0	12	1	0	Это же лайва, а не зима?
+1	1	m3_enc1+gptq	dev_ru	golos-cc5d12e0e8c2a1ed	2.223	512	1029.765	9.54	24.15	740.54	223.25	26.94	0.0	13	1	0	Это же лайфа, а не зима.
+1	0	xeon_enc2+gptq	dev_ru	golos-e23d064c4d14b75b	2.376	512	892.674	10.2	18.07	733.54	99.99	26.06	0.0	9	1	0	когда и где найдется тверро.
+1	1	m3_enc1+gptq	dev_ru	golos-e23d064c4d14b75b	2.376	512	895.598	11.26	17.93	733.84	101.8	25.85	0.0	9	1	0	когда и где найдется твердый
+1	0	xeon_enc2+gptq	dev_ru	golos-029c22294766fe44	2.512	512	882.521	8.4	6.87	805.76	46.32	12.61	0.0	8	0	0	Верители не работают сегодня.
+1	1	m3_enc1+gptq	dev_ru	golos-029c22294766fe44	2.512	512	814.544	9.0	6.84	737.33	45.76	13.05	0.0	8	0	0	Верители не работают сегодня.
+1	0	xeon_enc2+gptq	dev_ru	golos-847aeb9cd0fec268	2.655	512	835.987	10.32	9.82	733.8	66.87	12.62	0.0	12	0	0	в конце какого века возник джаз.
+1	1	m3_enc1+gptq	dev_ru	golos-847aeb9cd0fec268	2.655	512	910.28	10.02	9.8	806.65	69.06	12.34	0.0	12	0	0	в конце какого века возник джаз.
+1	0	xeon_enc2+gptq	dev_ru	golos-1988980750bfadc3	2.762	512	839.105	11.77	9.77	735.09	66.99	13.1	0.0	12	0	0	Какая форма управления в ИРГА?
+1	1	m3_enc1+gptq	dev_ru	golos-1988980750bfadc3	2.762	512	913.228	12.45	10.01	807.35	68.44	12.57	0.0	12	0	0	Какая форма управления в ИСГА?
+1	0	xeon_enc2+gptq	dev_ru	golos-bed39e0d4a06872b	2.844	512	825.213	11.03	8.38	733.9	55.91	13.44	0.0	10	0	0	Сбер облачность вечером.
+1	1	m3_enc1+gptq	dev_ru	golos-bed39e0d4a06872b	2.844	512	830.295	9.53	8.38	740.03	57.61	12.37	0.0	10	0	0	Сбер облачность вечером.
+1	0	xeon_enc2+gptq	dev_ru	golos-0a4a984094e687e5	2.922	512	888.301	11.1	6.86	809.75	45.0	13.03	0.0	8	0	0	а она может получить диплом.
+1	1	m3_enc1+gptq	dev_ru	golos-0a4a984094e687e5	2.922	512	805.687	10.59	6.03	734.13	40.12	12.25	0.0	7	0	0	а она может получить тепло.
+1	0	xeon_enc2+gptq	dev_ru	golos-31fadf92f2904a57	3.046	512	889.854	10.17	7.6	805.72	50.43	13.48	0.0	9	0	0	Афина, какие мог ты знаешь?
+1	1	m3_enc1+gptq	dev_ru	golos-31fadf92f2904a57	3.046	512	825.187	10.28	7.6	740.69	51.4	12.84	0.0	9	0	0	Афина, какие мог ты знаешь?
+1	0	xeon_enc2+gptq	dev_ru	golos-375a9dabb2e5a62c	3.176	512	840.293	13.73	9.88	733.38	67.19	13.53	0.0	12	0	0	Сбер почему тропические или соважные?
+1	1	m3_enc1+gptq	dev_ru	golos-375a9dabb2e5a62c	3.176	512	914.082	12.82	9.87	807.93	67.97	12.91	0.0	12	0	0	Сбер почему тропические лесоважные?
+1	0	xeon_enc2+gptq	dev_ru	golos-57c53400ec662e0d	3.321	512	879.198	10.56	15.43	731.71	106.83	12.24	0.0	19	0	0	На завязке насчете по банковской карте последний цифр.
+1	1	m3_enc1+gptq	dev_ru	golos-57c53400ec662e0d	3.321	512	956.87	11.13	15.16	807.2	107.88	13.04	0.0	19	0	0	На завязке насчете по банковской карте последний цифр.
+1	0	xeon_enc2+gptq	dev_ru	golos-d0d2bd4faecf3e79	3.437	512	858.996	9.99	12.94	730.97	89.72	12.75	0.0	16	0	0	Джои, какой онкоголь попечатает Алымова?
+1	1	m3_enc1+gptq	dev_ru	golos-d0d2bd4faecf3e79	3.437	512	866.271	10.71	13.27	735.17	91.72	12.99	0.0	16	0	0	Джои, какой инкоголь попечатает Алымова?
+1	0	xeon_enc2+gptq	dev_ru	golos-00ee113c193b48eb	3.564	512	963.058	12.62	14.48	817.7	102.42	13.22	0.0	18	0	0	Сбир, кинь брату на телефон тресту в Ли.
+1	1	m3_enc1+gptq	dev_ru	golos-00ee113c193b48eb	3.564	512	888.912	13.03	15.64	736.49	108.24	12.89	0.0	19	0	0	Сбир, кинь брату, на телефон трестовый рей.
+1	0	xeon_enc2+gptq	dev_ru	golos-35db59df99cacd95	3.696	512	909.84	12.29	9.1	811.06	61.22	13.6	0.0	11	0	0	где находится дом великого пантифика.
+1	1	m3_enc1+gptq	dev_ru	golos-35db59df99cacd95	3.696	512	840.518	17.94	9.15	735.11	62.34	13.38	0.0	11	0	0	где находится дом великого пантифика.
+1	0	xeon_enc2+gptq	dev_ru	golos-52c593d55ca9d0e4	3.842	512	976.08	13.67	17.48	732.9	196.91	12.51	0.0	22	0	0	Джой, добрый день! Я хотел бы взять критик, можете мне с этим помочь?
+1	1	m3_enc1+gptq	dev_ru	golos-52c593d55ca9d0e4	3.842	512	916.975	13.34	18.66	736.05	133.09	13.21	0.0	23	0	0	Джои, добрый день! Я хотел бы взять критик, можете мне с этим помочь?
+1	0	xeon_enc2+gptq	dev_ru	golos-f7b2b6fa281b37bd	4.007	512	842.189	12.31	9.81	736.22	68.23	12.72	0.0	12	0	0	Джой, переведи мужу на карту 900.
+1	1	m3_enc1+gptq	dev_ru	golos-f7b2b6fa281b37bd	4.007	512	914.863	13.45	9.8	807.63	68.46	12.94	0.0	12	0	0	Джой, переведи мужу на карту 900.
+1	0	xeon_enc2+gptq	dev_ru	golos-95c81cb24b587879	4.162	512	829.088	14.65	8.29	734.87	56.26	12.48	0.0	10	0	0	Сколько еще времени там будет дитника?
+1	1	m3_enc1+gptq	dev_ru	golos-95c81cb24b587879	4.162	512	840.596	13.6	9.81	733.36	68.5	12.73	0.0	12	0	0	Сколько еще времени это будет, дитенька?
+1	0	xeon_enc2+gptq	dev_ru	golos-b71fc5df85629a41	4.319	512	996.092	12.75	16.82	819.62	120.37	18.69	0.0	21	0	0	Теперь Webstay 10 наиболее разыскиван ФВР беглецов.
+1	1	m3_enc1+gptq	dev_ru	golos-b71fc5df85629a41	4.319	512	918.106	11.26	18.45	740.3	132.88	12.81	0.0	23	0	0	Теперь веб-сайт 10 наиболее разыскиван ФВР беглецов.
+1	0	xeon_enc2+gptq	dev_ru	golos-0c4bedc5ab839456	4.571	512	1022.208	20.04	21.41	813.43	151.65	13.31	0.0	27	0	0	Теперь зашла в мобильное приложение, не вижу свою карту. Пожалуйста, помогите почему-то.
+1	1	m3_enc1+gptq	dev_ru	golos-0c4bedc5ab839456	4.571	512	939.088	11.76	21.26	737.55	153.32	12.64	0.0	27	0	0	Теперь зашло в мобильное приложение, не вижу свою карту. Пожалуйста, помогите почему-то.
+1	0	xeon_enc2+gptq	dev_ru	golos-bc155532ca5aca32	4.784	512	975.428	12.84	17.65	806.2	123.2	13.16	0.0	22	0	0	Найдем не фильм под названием Техасская резня бензопилой.
+1	1	m3_enc1+gptq	dev_ru	golos-bc155532ca5aca32	4.784	512	916.023	13.19	18.24	738.31	131.37	12.32	0.0	23	0	0	"Найдем не фильм под названием ""Техасская резня бензопилой""."
+1	0	xeon_enc2+gptq	dev_ru	golos-c92d6a43f26d92bf	4.981	512	948.607	13.29	13.7	810.01	95.77	13.28	0.0	17	0	0	Сбирь, какая комиссия за перевод или оплату?
+1	1	m3_enc1+gptq	dev_ru	golos-c92d6a43f26d92bf	4.981	512	876.688	12.04	13.63	738.24	97.83	12.6	0.0	17	0	0	Сбирь, какая комиссия за перевод или оплату?
+1	0	xeon_enc2+gptq	dev_ru	golos-72710c839f845fe2	5.36	512	878.939	19.83	13.77	733.43	95.73	13.63	0.0	17	0	0	Сбирь, какая погода понедельник в душе?
+1	1	m3_enc1+gptq	dev_ru	golos-72710c839f845fe2	5.36	512	953.173	18.98	13.68	808.31	96.5	13.11	0.0	17	0	0	Сбирь, какая погода понедельник в душе?
+1	0	xeon_enc2+gptq	dev_ru	golos-5c8d8a737b846488	6.018	512	856.557	23.76	10.6	733.95	72.77	12.92	0.0	13	0	0	Афина, где поблизости находится банкомат?
+1	1	m3_enc1+gptq	dev_ru	golos-5c8d8a737b846488	6.018	512	925.343	15.12	10.79	735.12	148.3	13.43	0.0	13	0	0	Афина, где поблизости находится банкомат?
+1	0	xeon_enc2+gptq	dev_ru	golos-5199b4b44aea704b	6.743	512	910.161	18.6	17.48	732.94	125.9	12.64	0.0	22	0	0	Афина, запиши меня на новый маникюр и пяти кюр.
+1	1	m3_enc1+gptq	dev_ru	golos-5199b4b44aea704b	6.743	512	914.506	16.28	17.51	738.83	126.88	12.43	0.0	22	0	0	Афина, запиши меня на новый маникюр и пяти кюр.
+1	0	xeon_enc2+gptq	dev_ru	golos-a0b152e0046a60e2	8.05	512	996.835	29.91	18.36	803.36	129.25	13.25	0.0	23	0	0	Салют, мне нужно на завтрашний вечер забронировать столик в кафе.
+1	1	m3_enc1+gptq	dev_ru	golos-a0b152e0046a60e2	8.05	512	930.173	21.91	18.27	741.92	132.18	13.32	0.0	23	0	0	Салют, мне нужно на завтрашний вечер забронировать столик в кафе.
+2	0	m3_enc1+gptq	dev_en_clean	6313-66129-0032	1.86	512	888.944	10.93	7.03	809.24	45.82	13.36	0.0	8	0	0	Why don't you move the pony?
+2	1	xeon_enc2+gptq	dev_en_clean	6313-66129-0032	1.86	512	811.396	10.06	7.0	734.68	44.62	12.71	0.0	8	0	0	Why don't you move the pony?
+2	0	m3_enc1+gptq	dev_en_clean	1462-170145-0021	2.555	512	814.553	11.48	6.03	739.56	41.29	13.66	0.0	7	0	0	Alexander flushed angrily.
+2	1	xeon_enc2+gptq	dev_en_clean	1462-170145-0021	2.555	512	865.189	8.81	6.15	795.89	38.79	13.08	0.0	7	0	0	Alexander flushed angrily.
+2	0	m3_enc1+gptq	dev_en_clean	6313-66125-0018	2.955	512	831.814	11.43	9.21	733.75	62.47	12.4	0.0	11	0	0	Lies quickly make fast the line to a tree.
+2	1	xeon_enc2+gptq	dev_en_clean	6313-66125-0018	2.955	512	902.758	11.43	9.18	805.35	61.43	12.83	0.0	11	0	0	Lies quickly make fast the line to a tree.
+2	0	m3_enc1+gptq	dev_en_clean	6295-244435-0003	3.245	512	839.604	13.14	9.95	734.0	67.61	12.35	0.0	12	0	0	Boats put up both from the fort and the shore.
+2	1	xeon_enc2+gptq	dev_en_clean	6295-244435-0003	3.245	512	836.724	9.68	9.92	734.97	66.46	13.17	0.0	12	0	0	Boats put up both from the fort and the shore.
+2	0	m3_enc1+gptq	dev_en_clean	7850-73752-0016	3.59	512	927.313	9.99	11.91	809.02	81.64	12.38	0.0	14	0	0	He might be enchanted, but that was the talisman.
+2	1	xeon_enc2+gptq	dev_en_clean	7850-73752-0016	3.59	512	853.801	12.96	11.59	735.95	77.92	13.05	0.0	14	0	0	He might be enchanted, but that was the talisman.
+2	0	m3_enc1+gptq	dev_en_clean	2035-147960-0004	4.17	512	928.757	11.86	11.82	809.9	79.51	13.1	0.0	14	0	0	It was on one of these gravel beds that I met my adventure.
+2	1	xeon_enc2+gptq	dev_en_clean	2035-147960-0004	4.17	512	855.607	14.88	11.59	735.88	77.82	12.9	0.0	14	0	0	It was on one of these gravel beds that I met my adventure.
+2	0	m3_enc1+gptq	dev_en_clean	7850-73752-0012	4.38	512	850.094	11.41	11.38	733.63	78.97	12.34	0.0	14	0	0	As for his friends, the future must prove his gratitude to them.
+2	1	xeon_enc2+gptq	dev_en_clean	7850-73752-0012	4.38	512	926.458	11.18	11.4	810.91	78.08	12.39	0.0	14	0	0	As for his friends, the future must prove his gratitude to them.
+2	0	m3_enc1+gptq	dev_en_clean	84-121123-0028	4.76	512	929.45	14.61	19.94	737.21	142.43	12.7	0.0	25	0	0	I am going, sir, and I do not hesitate to say that no prayers will be more fervent than mine.
+2	1	xeon_enc2+gptq	dev_en_clean	84-121123-0028	4.76	512	991.588	11.68	19.9	802.62	140.71	13.99	0.0	25	0	0	I am going, sir, and I do not hesitate to say that no prayers will be more fervent than mine.
+2	0	m3_enc1+gptq	dev_en_clean	2035-147961-0013	4.98	512	885.93	13.44	15.06	734.17	107.66	13.21	0.0	19	0	0	Antony his father uncovered one of his long bony legs and rubbed it rhythmically.
+2	1	xeon_enc2+gptq	dev_en_clean	2035-147961-0013	4.98	512	884.229	15.23	15.43	731.85	105.96	13.2	0.0	19	0	0	Antony his father uncovered one of his long bony legs and rubbed it rhythmically.
+2	0	m3_enc1+gptq	dev_en_clean	6241-61946-0004	5.515	512	1016.794	80.58	20.23	752.41	148.11	12.89	0.0	25	0	0	We took our way through pour and sparse meadows, which made a desperate effort every year to show a little green.
+2	1	xeon_enc2+gptq	dev_en_clean	6241-61946-0004	5.515	512	935.487	16.32	20.04	741.07	142.78	12.71	0.0	25	0	0	We took our way through pour and sparse meadows, which made a desperate effort every year to show a little green.
+2	0	m3_enc1+gptq	dev_en_clean	6345-64257-0007	5.84	512	975.048	15.07	16.44	813.74	114.52	12.57	0.0	20	0	0	But she knew nobody and wandered alone in the garden, oppressed with something she did not understand.
+2	1	xeon_enc2+gptq	dev_en_clean	6345-64257-0007	5.84	512	889.955	14.7	16.02	731.56	111.64	13.64	0.0	20	0	0	But she knew nobody and wandered alone in the garden, oppressed with something she did not understand.
+2	0	m3_enc1+gptq	dev_en_clean	2277-149896-0013	6.09	512	1009.297	13.9	21.15	809.29	149.37	12.86	0.0	26	0	0	He would get one today. It would probably be on his desk when he got back. He would look for it at once.
+2	1	xeon_enc2+gptq	dev_en_clean	2277-149896-0013	6.09	512	937.203	16.75	21.38	732.4	150.61	13.7	0.0	26	0	0	He would get one today. It would probably be on his desk when he got back. He would look for it at once.
+2	0	m3_enc1+gptq	dev_en_clean	7976-105575-0027	6.675	512	967.045	15.58	15.35	812.8	107.72	12.97	0.0	19	0	0	It required months and great events to make Grant the hero of the army which he afterward became.
+2	1	xeon_enc2+gptq	dev_en_clean	7976-105575-0027	6.675	512	898.407	26.7	15.25	735.2	106.01	12.67	0.0	19	0	0	It required months and great events to make Grant the hero of the army which he afterward became.
+2	0	m3_enc1+gptq	dev_en_clean	3752-4944-0047	6.975	512	944.951	14.32	21.53	739.36	154.18	13.15	0.0	27	0	0	"Then Captain Burgess cried north, his pale face flushing. ""I tell you the boy's blood will be on your head."""
+2	1	xeon_enc2+gptq	dev_en_clean	3752-4944-0047	6.975	512	1018.381	25.72	21.63	805.8	150.27	12.39	0.0	27	0	0	"Then Captain Burgess cried north, his pale face flushing. ""I tell you the boy's blood will be on your head."""
+2	0	m3_enc1+gptq	dev_en_clean	777-126732-0014	7.42	512	985.959	28.25	25.07	735.25	182.37	12.45	0.0	32	0	0	Don't you think that, if I had not been the optimist I am, I could not have found in fifteen years some means to cut my throat?
+2	1	xeon_enc2+gptq	dev_en_clean	777-126732-0014	7.42	512	1047.263	16.47	25.01	810.15	179.96	13.13	0.0	32	0	0	Don't you think that, if I had not been the optimist I am, I could not have found in fifteen years some means to cut my throat?
+2	0	m3_enc1+gptq	dev_en_clean	84-121550-0004	7.965	512	954.708	21.43	19.76	743.69	143.34	18.36	0.0	25	0	0	Ye are newcomers and because I smile, began she, per adventure in this place elect to human nature for its nest.
+2	1	xeon_enc2+gptq	dev_en_clean	84-121550-0004	7.965	512	1017.089	29.54	20.6	806.28	144.71	13.58	0.0	26	0	0	Ye are newcomers, and because I smile, began she, per adventure in this place elect to human nature for its nest.
+2	0	m3_enc1+gptq	dev_en_clean	1993-147965-0006	8.83	512	934.73	19.06	19.78	739.19	141.59	12.53	0.0	25	0	0	He sat still and passive, his head resting against the back of the wooden rocking chair, his hands relaxed upon the arms.
+2	1	xeon_enc2+gptq	dev_en_clean	1993-147965-0006	8.83	512	999.563	19.59	19.86	805.33	138.87	13.35	0.0	25	0	0	He sat still and passive, his head resting against the back of the wooden rocking chair, his hands relaxed upon the arms.
+2	0	m3_enc1+gptq	dev_en_clean	1673-143397-0012	9.33	512	1005.286	24.66	28.34	734.84	199.86	14.33	0.0	35	0	0	Sixty-eight bishops, twenty-two of metropolitan rank, defended his cause by a modest and temperate protest. They were excluded from the councils of their brethren.
+2	1	xeon_enc2+gptq	dev_en_clean	1673-143397-0012	9.33	512	1062.967	18.79	27.29	806.34	195.04	12.9	0.0	35	0	0	Sixty-eight bishops, twenty-two of metropolitan rank, defended his cause by a modest and temperate protest. They were excluded from the councils of their brethren.
+2	0	m3_enc1+gptq	dev_en_clean	5338-24615-0007	10.08	1024	2528.429	28.27	29.25	2182.2	256.86	23.79	0.0	37	0	0	The house, which seemed to consist of two or three high, narrow and steep-roofed buildings, projecting from each other at right angles, formed one side of the enclosure.
+2	1	xeon_enc2+gptq	dev_en_clean	5338-24615-0007	10.08	1024	2443.811	19.83	29.11	2114.68	248.86	23.44	0.0	37	0	0	The house, which seemed to consist of two or three high, narrow and steep-roofed buildings, projecting from each other at right angles, formed one side of the enclosure.
+2	0	m3_enc1+gptq	dev_en_clean	3752-4944-0027	11.39	1024	2564.614	20.11	35.27	2173.79	314.8	18.03	0.0	45	0	0	Before the two clergymen had got halfway down the steep path that led from the commandant's house to the flat on which the cottages of the doctor and chaplain were built, McElwayne rejoined them.
+2	1	xeon_enc2+gptq	dev_en_clean	3752-4944-0027	11.39	1024	2478.099	20.44	35.5	2097.55	304.1	17.69	0.0	45	0	0	Before the two clergymen had got halfway down the steep path that led from the commandant's house to the flat on which the cottages of the doctor and chaplain were built, McElwain rejoined them.
+2	0	m3_enc1+gptq	dev_en_clean	8297-275156-0013	12.19	1024	2487.093	22.96	27.74	2172.53	243.63	17.75	0.0	35	0	0	But it might, perhaps, be excusable to infer that the marriage had not yet been decided on, and that the Captain's proposals were still waiting for Catherine's reply.
+2	1	xeon_enc2+gptq	dev_en_clean	8297-275156-0013	12.19	1024	2499.472	21.14	28.53	2180.0	246.86	20.36	0.0	35	0	0	But it might, perhaps, be excusable to infer that the marriage had not yet been decided on, and that the Captain's proposals were still waiting for Catherine's reply.
+2	0	m3_enc1+gptq	dev_en_clean	3752-4944-0020	13.485	1024	2695.544	41.39	37.36	2187.16	409.61	17.33	0.0	48	0	0	The Reverend Meekin eyed his clerical brother with horror. The Reverend Meekin was not accustomed to clergymen who wore black neckties, smoked clay pipes, chewed tobacco and drank neat brandy out of tumblers.
+2	1	xeon_enc2+gptq	dev_en_clean	3752-4944-0020	13.485	1024	2518.732	33.12	38.14	2099.53	327.71	17.48	0.0	48	0	0	The Reverend Meekin eyed his clerical brother with horror. The Reverend Meekin was not accustomed to clergymen who wore black neckties, smoked clay pipes, chewed tobacco and drank neat brandy out of tumblers.
+2	0	m3_enc1+gptq	dev_en_clean	5694-64038-0022	15.77	1024	2666.845	39.97	42.96	2174.78	388.81	17.87	0.0	55	0	0	Those old soldiers had long, long ago forgotten about that old law of the long-gone past, but Jim had treasured it up in his memory, lo these many years, and he thought it would serve him now as it had no doubt frequently done in the past.
+2	1	xeon_enc2+gptq	dev_en_clean	5694-64038-0022	15.77	1024	2564.504	26.49	42.99	2101.31	373.86	17.24	0.0	55	0	0	Those old soldiers had long, long ago forgotten about that old law of the long-gone past, but Jim had treasured it up in his memory, lo these many years, and he thought it would serve him now as it had no doubt frequently done in the past.
+2	0	m3_enc1+gptq	dev_en_clean	1988-148538-0000	16.825	1024	2731.68	27.19	48.99	2185.01	449.64	18.17	0.0	63	0	0	In aristocratic communities the people readily give themselves up to bursts of tumultuous and boisterous gaiety which shake off at once the recollection of their privations. The natives of democracies are not fond of being thus violently broken in upon and they never lose sight of their own selves without regret.
+2	1	xeon_enc2+gptq	dev_en_clean	1988-148538-0000	16.825	1024	2698.043	27.24	49.62	2096.11	504.77	17.57	0.0	63	0	0	In aristocratic communities the people readily give themselves up to bursts of tumultuous and boisterous gaiety which shake off at once the recollection of their privations. The natives of democracies are not fond of being thus violently broken in upon and they never lose sight of their own selves without regret.
+2	0	m3_enc1+gptq	dev_en_clean	2086-149220-0011	19.43	1024	2822.618	32.05	58.93	2171.38	539.66	18.1	0.0	76	0	0	The distinguishing mark of the hens was a crest of lamentably scanty growth in these latter days, but so oddly and wickedly analogous to Hepsibus Turban that Phoebe, to the poignant distress of her conscience, but inevitably, was led to fancy a general resemblance betwixt these forlorn bipeds and her respectable relative.
+2	1	xeon_enc2+gptq	dev_en_clean	2086-149220-0011	19.43	1024	2748.583	30.29	58.82	2109.39	519.48	22.97	0.0	76	0	0	The distinguishing mark of the hens was a crest of lamentably scanty growth in these latter days, but so oddly and wickedly analogous to Hepsibus Turban that Phoebe, to the poignant distress of her conscience, but inevitably, was led to fancy a general resemblance betwixt these forlorn bipeds and her respectable relative.
+2	0	m3_enc1+gptq	dev_en_other	1651-136854-0012	1.065	512	846.708	6.72	2.41	808.77	11.62	14.46	0.0	2	0	0	Three.
+2	1	xeon_enc2+gptq	dev_en_other	1651-136854-0012	1.065	512	786.624	7.27	3.68	732.87	11.32	26.28	0.0	1	1	0	3
+2	0	m3_enc1+gptq	dev_en_other	1630-96099-0004	2.345	512	784.859	8.52	3.79	733.97	23.01	13.17	0.0	4	0	0	Idiot triple idiot
+2	1	xeon_enc2+gptq	dev_en_other	1630-96099-0004	2.345	512	858.074	11.25	3.74	804.93	22.62	13.15	0.0	4	0	0	Idiot triple idiot
+2	0	m3_enc1+gptq	dev_en_other	8288-274150-0005	2.715	512	817.225	8.98	7.6	734.62	51.22	12.41	0.0	9	0	0	No. No, not today, sir.
+2	1	xeon_enc2+gptq	dev_en_other	8288-274150-0005	2.715	512	818.761	12.32	7.62	732.08	50.18	14.01	0.0	9	0	0	No. No, not today, sir.
+2	0	m3_enc1+gptq	dev_en_other	6267-65525-0029	3.045	512	872.775	9.79	5.32	808.3	34.1	12.72	0.0	6	0	0	Yours sincerely, Sydney Richmond.
+2	1	xeon_enc2+gptq	dev_en_other	6267-65525-0029	3.045	512	800.112	12.75	5.35	732.21	33.61	13.71	0.0	6	0	0	Yours sincerely, Sydney Richmond.
+2	0	m3_enc1+gptq	dev_en_other	3660-172183-0013	3.215	512	907.388	12.43	9.1	733.36	136.8	13.3	0.0	11	0	0	And he received him, and that not feebly.
+2	1	xeon_enc2+gptq	dev_en_other	3660-172183-0013	3.215	512	832.95	9.76	9.16	736.24	61.64	13.58	0.0	11	0	0	And he received him, and that not feebly.
+2	0	m3_enc1+gptq	dev_en_other	5543-27761-0063	3.28	512	840.376	11.52	9.85	734.22	69.58	12.61	0.0	12	0	0	She eagerly complied with her mother's new wishes.
+2	1	xeon_enc2+gptq	dev_en_other	5543-27761-0063	3.28	512	938.653	11.08	9.82	831.27	67.21	16.71	0.0	12	0	0	She eagerly complied with her mother's new wishes.
+2	0	m3_enc1+gptq	dev_en_other	6455-67804-0027	3.6	512	893.631	12.33	15.62	742.69	107.64	12.99	0.0	19	0	0	She is not as frivolous as she appears to those who don't know her well.
+2	1	xeon_enc2+gptq	dev_en_other	6455-67804-0027	3.6	512	955.171	10.5	15.29	732.61	181.93	12.3	0.0	19	0	0	She is not as frivolous as she appears to those who don't know her well.
+2	0	m3_enc1+gptq	dev_en_other	6841-88291-0011	3.76	512	853.826	10.19	11.39	735.75	80.2	13.68	0.0	14	0	0	Homer, Wooden and old California John rode in among the cattle.
+2	1	xeon_enc2+gptq	dev_en_other	6841-88291-0011	3.76	512	851.065	13.18	11.41	732.41	79.06	12.63	0.0	14	0	0	Homer, Wooden and old California John rode in among the cattle.
+2	0	m3_enc1+gptq	dev_en_other	8288-274162-0013	4.17	512	931.948	14.62	11.39	810.76	80.37	12.43	0.0	14	0	0	Forgive me my dear friend. I was going to ask you that.
+2	1	xeon_enc2+gptq	dev_en_other	8288-274162-0013	4.17	512	851.071	14.41	11.39	732.17	78.18	12.57	0.0	14	0	0	Forgive me my dear friend. I was going to ask you that.
+2	0	m3_enc1+gptq	dev_en_other	8254-84205-0017	4.33	512	845.977	11.28	10.67	734.3	74.83	12.41	0.0	13	0	0	While they show themselves to me, I didn't want them.
+2	1	xeon_enc2+gptq	dev_en_other	8254-84205-0017	4.33	512	957.207	13.06	15.22	806.52	107.6	12.42	0.0	19	0	0	While they show themselves to me, I didn't want them, said Greek Stryli.
+2	0	m3_enc1+gptq	dev_en_other	5849-50964-0005	4.42	512	905.66	11.61	17.31	735.08	126.03	13.21	0.0	22	0	0	"""Come nilly,"" called Mrs. McLaughlin. ""I'm ready. Where's your hat?"""
+2	1	xeon_enc2+gptq	dev_en_other	5849-50964-0005	4.42	512	980.362	13.71	17.5	809.82	122.82	13.88	0.0	22	0	0	"""Come nilly,"" called Mrs. McLaughlin. ""I'm ready. Where's your hat?"""
+2	0	m3_enc1+gptq	dev_en_other	6841-88294-0041	4.52	512	847.907	13.25	10.61	734.52	74.37	12.58	0.0	13	0	0	I went to him at Matio of Antonio Corvis city.
+2	1	xeon_enc2+gptq	dev_en_other	6841-88294-0041	4.52	512	931.289	13.14	12.15	807.05	84.16	12.24	0.0	15	0	0	I went to him at Matio of Antonio Curvis, said he.
+2	0	m3_enc1+gptq	dev_en_other	7641-96670-0026	4.615	512	875.758	13.81	14.18	735.31	97.06	12.85	0.0	17	0	0	As he said this, he saw the eyes of media grow wide as with fear.
+2	1	xeon_enc2+gptq	dev_en_other	7641-96670-0026	4.615	512	870.614	13.76	13.89	732.31	95.27	13.03	0.0	17	0	0	As he said this, he saw the eyes of media grow wide as with fear.
+2	0	m3_enc1+gptq	dev_en_other	7697-105815-0032	5.035	512	953.84	13.84	14.47	808.08	102.12	12.59	0.0	18	0	0	Words are too weak to tell the joy of Christian when he had got back his role.
+2	1	xeon_enc2+gptq	dev_en_other	7697-105815-0032	5.035	512	876.574	13.11	14.58	732.78	100.0	13.71	0.0	18	0	0	Words are too weak to tell the joy of Christian when he had got back his role.
+2	0	m3_enc1+gptq	dev_en_other	7641-96670-0021	5.295	512	993.489	12.84	19.0	735.42	209.97	13.6	0.0	24	0	0	Then I sewed the furrows, not with the seed that the meter gives, but with teeth of a dragon.
+2	1	xeon_enc2+gptq	dev_en_other	7641-96670-0021	5.295	512	915.106	12.44	19.21	732.85	134.68	13.36	0.0	24	0	0	Then I sewed the furrows, not with the seed that the meter gives, but with teeth of a dragon.
+2	0	m3_enc1+gptq	dev_en_other	4831-25894-0029	5.575	512	904.182	22.48	16.15	735.93	114.51	12.7	0.0	20	0	0	She got up early to see if the socks were alright and there she found the most astonishing sight.
+2	1	xeon_enc2+gptq	dev_en_other	4831-25894-0029	5.575	512	987.128	15.58	16.34	810.99	116.97	19.37	0.0	20	0	0	She got up early to see if the socks were alright and there she found the most astonishing sight.
+2	0	m3_enc1+gptq	dev_en_other	1686-142278-0035	6.19	512	925.492	16.87	18.82	734.68	139.57	12.92	0.0	23	0	0	I have gone along with South report that would have roused any mind less torped and cowardly than mine.
+2	1	xeon_enc2+gptq	dev_en_other	1686-142278-0035	6.19	512	990.977	15.19	18.59	808.94	133.23	12.44	0.0	23	0	0	I have gone along with South report that would have roused any mind less torped and cowardly than mine.
+2	0	m3_enc1+gptq	dev_en_other	116-288046-0007	6.78	512	921.873	17.32	18.66	737.95	132.55	12.78	0.0	23	0	0	when Bruno lighted a new torch to increase the light of the world. What was his reward? The steak.
+2	1	xeon_enc2+gptq	dev_en_other	116-288046-0007	6.78	512	910.769	14.58	18.25	732.47	129.28	13.64	0.0	23	0	0	when Bruno lighted a new torch to increase the light of the world. What was his reward? The steak.
+2	0	m3_enc1+gptq	dev_en_other	1585-131718-0053	7.35	512	986.281	16.61	17.56	808.33	128.46	12.71	0.0	22	0	0	He had merely enjoyed the delights of anxious anticipation and the perilous pleasure of factoring Edison's experiments.
+2	1	xeon_enc2+gptq	dev_en_other	1585-131718-0053	7.35	512	915.909	15.06	17.46	743.83	123.24	13.75	0.0	22	0	0	He had merely enjoyed the delights of anxious anticipation and the perilous pleasure of factoring Edison's experiments.
+2	0	m3_enc1+gptq	dev_en_other	7641-96684-0016	8.38	512	1085.546	26.92	28.12	809.25	205.96	12.71	0.0	36	0	0	Edmedus took the man's shriveled hand, and he asked him if he would not take the king's place and go with death that was coming for him.
+2	1	xeon_enc2+gptq	dev_en_other	7641-96684-0016	8.38	512	991.322	17.77	27.6	734.24	195.31	13.84	0.0	35	0	0	Edmedus took the man's shriveled hand and he asked him if he would not take the king's place and go with death that was coming for him.
+2	0	m3_enc1+gptq	dev_en_other	7697-105815-0016	8.7	512	1060.08	17.98	25.9	737.41	263.36	12.85	0.0	33	0	0	They told Christian that he had no need for care on that score. For long years had made a law and they could prove that it had been so for years.
+2	1	xeon_enc2+gptq	dev_en_other	7697-105815-0016	8.7	512	982.041	16.76	25.96	738.1	184.43	14.24	0.0	33	0	0	They told Christian that he had no need for care on that score. For long years had made a law and they could prove that it had been so for years.
+2	0	m3_enc1+gptq	dev_en_other	1630-102884-0003	9.36	512	957.293	32.12	20.54	741.73	147.37	13.13	0.0	26	0	0	Thus it has become more and more evident to me that the ideal of freedom has grown tenuous in the atmosphere of the West.
+2	1	xeon_enc2+gptq	dev_en_other	1630-102884-0003	9.36	512	1008.533	18.51	20.88	809.61	144.55	12.62	0.0	26	0	0	Thus it has become more and more evident to me that the ideal of freedom has grown tenuous in the atmosphere of the West.
+2	0	m3_enc1+gptq	dev_en_other	3663-172528-0036	10.745	1024	2468.069	19.7	23.75	2194.7	208.99	18.37	0.0	30	0	0	Then after a short while, the duke came by, whereupon I had myself raised up before his excellency, and he halted.
+2	1	xeon_enc2+gptq	dev_en_other	3663-172528-0036	10.745	1024	2359.281	20.3	23.65	2092.57	202.53	17.7	0.0	30	0	0	Then after a short while, the duke came by, whereupon I had myself raised up before his excellency, and he halted.
+2	0	m3_enc1+gptq	dev_en_other	1686-142278-0033	11.76	1024	2504.095	21.11	28.53	2180.31	254.2	17.56	0.0	36	0	0	If when though art charged with corrupting God's worship, falsifying thy vows, thou pretendest and necessity for it own an order to a continuance in the ministry.
+2	1	xeon_enc2+gptq	dev_en_other	1686-142278-0033	11.76	1024	2419.958	20.77	28.95	2100.43	249.91	17.34	0.0	37	0	0	If when though art charged with corrupting God's worship, falsifying thy vows, though pretendest and necessity, for it own an order to a continuance in the ministry,
+2	0	m3_enc1+gptq	dev_en_other	7601-101622-0002	14.93	1024	2585.831	47.04	33.62	2180.54	304.1	17.91	0.0	43	0	0	And this also was one reason why our King Philip consented to send his son John upon a foreign expedition, that he might take along with him a great number of hot young men who were then in his pay.
+2	1	xeon_enc2+gptq	dev_en_other	7601-101622-0002	14.93	1024	2543.661	26.42	33.78	2095.57	367.84	17.68	0.0	43	0	0	And this also was one reason why our King Philip consented to send his son John upon a foreign expedition, that he might take along with him a great number of hot young men who were then in his pay.
+2	0	m3_enc1+gptq	dev_ru	golos-18753cc38e9f8cdc	2.0	512	817.698	9.74	7.6	734.05	51.44	12.3	0.0	9	0	0	Браво, Орайница!
+2	1	xeon_enc2+gptq	dev_ru	golos-18753cc38e9f8cdc	2.0	512	815.884	11.52	7.61	731.23	50.01	12.98	0.0	9	0	0	Браво, Ораньца!
+2	0	m3_enc1+gptq	dev_ru	golos-cc5d12e0e8c2a1ed	2.223	512	1021.674	9.68	24.5	807.77	148.65	25.82	0.0	13	1	0	Это же лайфа, а не зима.
+2	1	xeon_enc2+gptq	dev_ru	golos-cc5d12e0e8c2a1ed	2.223	512	949.988	10.1	25.25	732.31	150.67	26.86	0.0	14	1	0	Это же лайнер, а не лайнер, а?
+2	0	m3_enc1+gptq	dev_ru	golos-e23d064c4d14b75b	2.376	512	970.006	11.76	17.33	810.69	96.74	28.42	0.0	8	1	0	когда и где найдется клиент.
+2	1	xeon_enc2+gptq	dev_ru	golos-e23d064c4d14b75b	2.376	512	894.342	9.87	17.94	736.44	99.77	25.53	0.0	9	1	0	когда и где найдется твердая
+2	0	m3_enc1+gptq	dev_ru	golos-029c22294766fe44	2.512	512	813.611	11.23	6.73	735.4	45.46	12.41	0.0	8	0	0	Верители не работают сегодня.
+2	1	xeon_enc2+gptq	dev_ru	golos-029c22294766fe44	2.512	512	885.191	9.48	6.81	808.71	44.7	12.96	0.0	8	0	0	Верители не работают сегодня.
+2	0	m3_enc1+gptq	dev_ru	golos-847aeb9cd0fec268	2.655	512	843.552	11.98	9.8	736.83	69.74	12.65	0.0	12	0	0	в конце какого века возник джаз.
+2	1	xeon_enc2+gptq	dev_ru	golos-847aeb9cd0fec268	2.655	512	908.166	8.77	9.9	733.1	141.29	12.57	0.0	12	0	0	в конце какого века возник джаз.
+2	0	m3_enc1+gptq	dev_ru	golos-1988980750bfadc3	2.762	512	842.877	15.31	9.8	734.54	68.0	12.64	0.0	12	0	0	Какая форма управления в ИСГА?
+2	1	xeon_enc2+gptq	dev_ru	golos-1988980750bfadc3	2.762	512	835.888	9.08	9.93	733.15	69.28	12.09	0.0	12	0	0	Какая форма управления в ИРГА?
+2	0	m3_enc1+gptq	dev_ru	golos-bed39e0d4a06872b	2.844	512	900.221	12.7	8.47	806.39	57.63	12.56	0.0	10	0	0	Сбер облачность вечером.
+2	1	xeon_enc2+gptq	dev_ru	golos-bed39e0d4a06872b	2.844	512	823.872	9.2	8.36	733.75	56.39	13.63	0.0	10	0	0	Сбер облачность вечером.
+2	0	m3_enc1+gptq	dev_ru	golos-0a4a984094e687e5	2.922	512	810.332	12.46	6.11	736.12	40.45	12.82	0.0	7	0	0	а она может получить тепло.
+2	1	xeon_enc2+gptq	dev_ru	golos-0a4a984094e687e5	2.922	512	886.444	9.86	6.86	809.79	45.04	12.37	0.0	8	0	0	а она может получить диплом.
+2	0	m3_enc1+gptq	dev_ru	golos-31fadf92f2904a57	3.046	512	820.894	11.49	7.71	734.83	51.48	13.02	0.0	9	0	0	Афина, какие мог ты знаешь?
+2	1	xeon_enc2+gptq	dev_ru	golos-31fadf92f2904a57	3.046	512	833.156	9.98	7.63	748.52	51.09	13.6	0.0	9	0	0	Афина, какие мог ты знаешь?
+2	0	m3_enc1+gptq	dev_ru	golos-375a9dabb2e5a62c	3.176	512	905.102	9.6	10.13	801.11	68.68	13.19	0.0	12	0	0	Сбер почему тропические лесоважные?
+2	1	xeon_enc2+gptq	dev_ru	golos-375a9dabb2e5a62c	3.176	512	851.086	11.63	9.86	745.76	67.63	13.03	0.0	12	0	0	Сбер почему тропические или соважные?
+2	0	m3_enc1+gptq	dev_ru	golos-57c53400ec662e0d	3.321	512	965.518	12.41	15.35	813.35	108.63	13.14	0.0	19	0	0	На завязке насчете по банковской карте последний цифр.
+2	1	xeon_enc2+gptq	dev_ru	golos-57c53400ec662e0d	3.321	512	881.409	10.7	15.28	733.49	106.7	12.85	0.0	19	0	0	На завязке насчете по банковской карте последний цифр.
+2	0	m3_enc1+gptq	dev_ru	golos-d0d2bd4faecf3e79	3.437	512	866.143	9.62	13.0	736.25	91.3	13.58	0.0	16	0	0	Джои, какой инкоголь попечатает Алымова?
+2	1	xeon_enc2+gptq	dev_ru	golos-d0d2bd4faecf3e79	3.437	512	935.163	10.51	12.96	805.75	90.56	12.82	0.0	16	0	0	Джои, какой онкоголь попечатает Алымова?
+2	0	m3_enc1+gptq	dev_ru	golos-00ee113c193b48eb	3.564	512	888.845	11.49	15.28	736.16	109.95	13.38	0.0	19	0	0	Сбир, кинь брату, на телефон трестовый рей.
+2	1	xeon_enc2+gptq	dev_ru	golos-00ee113c193b48eb	3.564	512	949.228	11.08	14.5	807.44	101.1	12.55	0.0	18	0	0	Сбир, кинь брату на телефон тресту в Ли.
+2	0	m3_enc1+gptq	dev_ru	golos-35db59df99cacd95	3.696	512	848.94	16.81	9.09	745.75	62.71	12.19	0.0	11	0	0	где находится дом великого пантифика.
+2	1	xeon_enc2+gptq	dev_ru	golos-35db59df99cacd95	3.696	512	829.834	11.98	9.11	732.13	61.6	12.48	0.0	11	0	0	где находится дом великого пантифика.
+2	0	m3_enc1+gptq	dev_ru	golos-52c593d55ca9d0e4	3.842	512	991.838	14.06	18.26	811.72	131.56	13.58	0.0	23	0	0	Джои, добрый день! Я хотел бы взять критик, можете мне с этим помочь?
+2	1	xeon_enc2+gptq	dev_ru	golos-52c593d55ca9d0e4	3.842	512	901.826	12.96	17.59	732.45	123.47	12.78	0.0	22	0	0	Джой, добрый день! Я хотел бы взять критик, можете мне с этим помочь?
+2	0	m3_enc1+gptq	dev_ru	golos-f7b2b6fa281b37bd	4.007	512	920.931	12.07	10.22	811.95	70.67	13.44	0.0	12	0	0	Джой, переведи мужу на карту 900.
+2	1	xeon_enc2+gptq	dev_ru	golos-f7b2b6fa281b37bd	4.007	512	836.581	11.33	9.91	732.69	67.47	12.6	0.0	12	0	0	Джой, переведи мужу на карту 900.
+2	0	m3_enc1+gptq	dev_ru	golos-95c81cb24b587879	4.162	512	846.712	18.01	9.9	734.0	69.13	13.2	0.0	12	0	0	Сколько еще времени это будет, дитенька?
+2	1	xeon_enc2+gptq	dev_ru	golos-95c81cb24b587879	4.162	512	896.355	11.44	8.28	805.18	56.12	12.98	0.0	10	0	0	Сколько еще времени там будет дитника?
+2	0	m3_enc1+gptq	dev_ru	golos-b71fc5df85629a41	4.319	512	920.096	17.43	18.65	737.51	131.44	12.3	0.0	23	0	0	Теперь веб-сайт 10 наиболее разыскиван ФВР беглецов.
+2	1	xeon_enc2+gptq	dev_ru	golos-b71fc5df85629a41	4.319	512	970.954	14.31	16.76	804.83	119.0	13.63	0.0	21	0	0	Теперь Webstay 10 наиболее разыскиван ФВР беглецов.
+2	0	m3_enc1+gptq	dev_ru	golos-0c4bedc5ab839456	4.571	512	939.228	11.33	21.88	735.39	155.83	12.4	0.0	27	0	0	Теперь зашло в мобильное приложение, не вижу свою карту. Пожалуйста, помогите почему-то.
+2	1	xeon_enc2+gptq	dev_ru	golos-0c4bedc5ab839456	4.571	512	932.687	11.14	21.41	733.3	152.03	12.22	0.0	27	0	0	Теперь зашла в мобильное приложение, не вижу свою карту. Пожалуйста, помогите почему-то.
+2	0	m3_enc1+gptq	dev_ru	golos-bc155532ca5aca32	4.784	512	1006.286	15.2	18.2	814.12	131.54	19.01	0.0	23	0	0	"Найдем не фильм под названием ""Техасская резня бензопилой""."
+2	1	xeon_enc2+gptq	dev_ru	golos-bc155532ca5aca32	4.784	512	902.656	12.76	17.6	731.68	124.68	13.35	0.0	22	0	0	Найдем не фильм под названием Техасская резня бензопилой.
+2	0	m3_enc1+gptq	dev_ru	golos-c92d6a43f26d92bf	4.981	512	958.513	15.16	14.32	815.5	98.03	12.9	0.0	17	0	0	Сбирь, какая комиссия за перевод или оплату?
+2	1	xeon_enc2+gptq	dev_ru	golos-c92d6a43f26d92bf	4.981	512	874.638	14.11	13.75	736.37	95.17	12.87	0.0	17	0	0	Сбирь, какая комиссия за перевод или оплату?
+2	0	m3_enc1+gptq	dev_ru	golos-72710c839f845fe2	5.36	512	872.95	12.64	13.69	734.23	96.94	12.81	0.0	17	0	0	Сбирь, какая погода понедельник в душе?
+2	1	xeon_enc2+gptq	dev_ru	golos-72710c839f845fe2	5.36	512	953.705	12.21	13.7	816.14	95.54	13.63	0.0	17	0	0	Сбирь, какая погода понедельник в душе?
+2	0	m3_enc1+gptq	dev_ru	golos-5c8d8a737b846488	6.018	512	852.513	14.48	10.73	736.41	75.96	12.41	0.0	13	0	0	Афина, где поблизости находится банкомат?
+2	1	xeon_enc2+gptq	dev_ru	golos-5c8d8a737b846488	6.018	512	919.059	13.77	10.63	805.21	73.72	13.19	0.0	13	0	0	Афина, где поблизости находится банкомат?
+2	0	m3_enc1+gptq	dev_ru	golos-5199b4b44aea704b	6.743	512	914.297	15.45	17.94	738.09	127.98	12.24	0.0	22	0	0	Афина, запиши меня на новый маникюр и пяти кюр.
+2	1	xeon_enc2+gptq	dev_ru	golos-5199b4b44aea704b	6.743	512	911.649	18.17	17.58	734.78	124.57	13.98	0.0	22	0	0	Афина, запиши меня на новый маникюр и пяти кюр.
+2	0	m3_enc1+gptq	dev_ru	golos-a0b152e0046a60e2	8.05	512	995.805	15.83	18.52	813.87	131.82	13.14	0.0	23	0	0	Салют, мне нужно на завтрашний вечер забронировать столик в кафе.
+2	1	xeon_enc2+gptq	dev_ru	golos-a0b152e0046a60e2	8.05	512	921.122	21.65	18.3	736.41	128.85	13.31	0.0	23	0	0	Салют, мне нужно на завтрашний вечер забронировать столик в кафе.

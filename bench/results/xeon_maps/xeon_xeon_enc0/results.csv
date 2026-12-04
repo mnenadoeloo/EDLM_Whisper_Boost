@@ -1,0 +1,9 @@
+variant,window,subset,device,files,audio_s,wer,dwer_pp,rtf,rtf_min,rtf_max,speedup,runs,encode_s,decode_s,tokens,fallbacks,text_changed,model_mb
+m3_enc1+gptq,gptq,dev_en_clean,cpu,25,196.3,3.316,0.0,0.17837,0.17748,0.17841,1.0,3,28.657,4.462,717,0,0,152.2
+xeon_enc0+gptq,gptq,dev_en_clean,cpu,25,196.3,3.316,0.0,0.176,0.17526,0.1765,1.013,3,28.293,4.385,720,0,0,152.2
+m3_enc1+gptq,gptq,dev_en_other,cpu,25,145.2,10.617,0.0,0.18879,0.18879,0.19064,1.0,3,23.114,2.891,490,0,0,152.2
+xeon_enc0+gptq,gptq,dev_en_other,cpu,25,145.2,10.37,-0.247,0.18896,0.18713,0.18907,0.999,3,22.968,2.889,491,0,0,152.2
+m3_enc1+gptq,gptq,dev_ru,cpu,25,97.4,35.625,0.0,0.23213,0.22907,0.23288,1.0,3,18.967,2.247,375,2,2,152.2
+xeon_enc0+gptq,gptq,dev_ru,cpu,25,97.4,38.75,3.125,0.2291,0.22763,0.23145,1.013,3,19.01,2.172,384,1,1,152.2
+m3_enc1+gptq,gptq,all,cpu,75,438.9,,,0.19376,0.19328,0.19391,1.0,3,70.739,9.6,1582,2,2,152.2
+xeon_enc0+gptq,gptq,all,cpu,75,438.9,,,0.19211,0.19141,0.19221,1.009,3,70.271,9.445,1595,1,1,152.2

@@ -1,0 +1,4 @@
+dev_en_clean: time(m3_enc1) / time(m3_enc1_g64) = 1.024x, 95% CI [1.021, 1.027]; WER(m3_enc1_g64) - WER(m3_enc1) = +0.349 pp, 95% CI [+0.000, +0.924]
+dev_en_other: time(m3_enc1) / time(m3_enc1_g64) = 1.025x, 95% CI [1.023, 1.027]; WER(m3_enc1_g64) - WER(m3_enc1) = -0.247 pp, 95% CI [-1.791, +1.143]
+dev_ru: time(m3_enc1) / time(m3_enc1_g64) = 1.024x, 95% CI [1.021, 1.028]; WER(m3_enc1_g64) - WER(m3_enc1) = -1.250 pp, 95% CI [-6.154, +3.727]
+all: time(m3_enc1) / time(m3_enc1_g64) = 1.024x, 95% CI [1.023, 1.026]

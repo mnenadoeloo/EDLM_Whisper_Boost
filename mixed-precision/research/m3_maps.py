@@ -27,9 +27,15 @@ HEAD = "decoder.token_embedding.weight"
 ROLE = ["enc_attn"] * 4 + ["cross_token", "cross_kv", "cross_kv", "cross_token", "head"]
 N_FAMILY = 12 * 768 * 768
 N_HEAD = 768 * 51865
+PREFIX = os.environ.get("WHISPER_MAP_PREFIX", "m3_")  # e.g. xeon_ for maps built from a Xeon profile
+LIBRARY = os.environ.get("WHISPER_LIBRARY")  # libggml-base of the runtime, if not .work/whisper.cpp/build
 
 
 def decode_steps():
+    cached = OUT / "calibration-steps.csv"
+    if cached.exists():  # token counts do not depend on the device: reuse e.g. results/m3/calibration-steps.csv
+        with cached.open() as file:
+            return statistics.mean(int(row["decode_steps"]) for row in csv.DictReader(file))
     counts = []
     for row in read_jsonl(Path("data/calibration.jsonl")):
         args = [str(CLI), *(x for x in FLAGS if x != "-otxt"), "-t", "4", "-ac",
@@ -82,8 +88,8 @@ def propose():
                  for name, t in zip([*FAMILIES, HEAD], types) if t]
         policy = {"source_model": "openai/whisper-small", "default": {"format": "Q4_0", "method": "rtn"},
                   "rules": rules}
-        name = "m3_" + key
-        for existing in ("enc_attn", "dec_cross"):
+        name = PREFIX + key
+        for existing in ("enc_attn", "dec_cross") if PREFIX == "m3_" else ():
             same = ((2, 2, 2, 2, 0, 0, 0, 0, 0) if existing == "enc_attn" else
                     (0, 0, 0, 0, 2, 2, 2, 2, 0))
             if types == same:
@@ -93,10 +99,11 @@ def propose():
         path = policy_dir / f"{name}.json"
         path.write_text(json.dumps(policy, indent=2) + "\n")
         target = Path(f".work/models/{name}.bin")
-        if name.startswith("m3_"):
+        if name.startswith(PREFIX):
             MODELS.mkdir(parents=True, exist_ok=True)
             target = MODELS / f"{name}.bin"
-            subprocess.run([sys.executable, "scripts/export_model.py", path, target], check=True)
+            extra = ["--library", LIBRARY] if LIBRARY else []
+            subprocess.run([sys.executable, "scripts/export_model.py", path, target, *extra], check=True)
         candidates.append({"model": name, "bucket": key, "profiled_roles_ms": us / 1000,
                            "formats": ",".join(TYPES[t] for t in types), "model_bytes": target.stat().st_size,
                            "sha256": sha256(target)})

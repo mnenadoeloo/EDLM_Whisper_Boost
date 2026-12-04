@@ -60,7 +60,7 @@ python bench/paired.py --models bench/models/fp16.bin bench/models/fp16.bin@gptq
   --hf ../whisper-small --panel bench/panel_dev.tsv --out bench/results/paired/<имя> --compare fp16:fp16+gptq --fallback [--cpu --cpus 8,9,10,11]
 ```
 
-Результаты — `bench/results/paired/` (`results.csv`, `compare.txt` с парными интервалами для времени и WER, `runs.tsv`, `meta.json`). На CPU лучше не держать много моделей в одном процессе: в прогоне из 7 моделей последняя загруженная шла на 8 п.п. медленнее, чем в паре. Таблица для слайда — [`slide_table.md`](slide_table.md), таблицы test по устройствам — `bench/tables.py` → `results/test/tables.md`.
+Результаты — `bench/results/paired/` (`results.csv`, `compare.txt` с парными интервалами для времени и WER, `runs.tsv`, `meta.json`). На CPU лучше не держать много моделей в одном процессе: в прогоне из 7 моделей последняя загруженная шла на 8 п.п. медленнее, чем в паре. Таблица для слайда — [`slide_table.md`](slide_table.md), таблицы test по устройствам — `bench/tables.py` → `results/test/tables.md`. Выбор конфигурации под бюджет WER по готовым dev-прогонам — `bench/budget.py` → `results/budget.md`. Карты Q4/Q8 по профилю Xeon (профиль, экспорт RTN/GPTQ/C4, WER на A100, пары скорости на Xeon) — `bench/xeon_maps.sh` → `results/xeon_maps/`, `mixed-precision/results/xeon/`. Финальный test (800 записей, финалисты на A100 и Xeon) — `bench/final_test.sh` → `results/final/`; кривая «ускорение от бюджета WER» — `bench/budget_curve.py` → `results/final/budget_curve.png`.
 
 ## Итоги
 

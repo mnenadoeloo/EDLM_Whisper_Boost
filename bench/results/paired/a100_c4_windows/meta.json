@@ -1,0 +1,67 @@
+{
+ "args": {
+  "models": [
+   "bench/models/fp16.bin",
+   "bench/models/m3_enc1_C4.bin",
+   "bench/models/m3_enc1_C4.bin@mp768",
+   "bench/models/m3_enc1_C4.bin@gptq"
+  ],
+  "manifests": [
+   "../asr_data/dev_en.tsv",
+   "../asr_data/dev_ru.tsv"
+  ],
+  "panel": "bench/panel_dev25.tsv",
+  "per_subset": 50,
+  "out": "bench/results/paired/a100_c4_windows",
+  "hf": "../whisper-small",
+  "compare": [
+   "fp16:m3_enc1_C4",
+   "m3_enc1_C4:m3_enc1_C4+mp768",
+   "m3_enc1_C4:m3_enc1_C4+gptq",
+   "fp16:m3_enc1_C4+gptq"
+  ],
+  "runs": 3,
+  "cpu": false,
+  "cpus": null,
+  "threads": 4,
+  "fallback": true,
+  "runtime": "/home/karasaev.danat/work/EDLM_Whisper_Boost/mixed-precision/.work/whisper.cpp",
+  "build": "build-cuda"
+ },
+ "host": "research-cluster-karasaev-2edanat",
+ "cpu": "x86_64",
+ "gpu": "NVIDIA A100 80GB PCIe, 580.119.02",
+ "runtime_commit": "4979e04f5dcaccb36057e059bbaed8a2f5288315",
+ "models": {
+  "bench/models/fp16.bin": {
+   "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+   "mb": 465.0
+  },
+  "bench/models/m3_enc1_C4.bin": {
+   "sha256": "a1c938614f86b98ed1f72c11035b9ea994202226a0e54add06c36313914094d2",
+   "mb": 152.2
+  }
+ },
+ "contexts": [
+  "fp16.bin@0",
+  "m3_enc1_C4.bin@0",
+  "m3_enc1_C4.bin@768",
+  "m3_enc1_C4.bin@832",
+  "m3_enc1_C4.bin@896",
+  "m3_enc1_C4.bin@1024",
+  "m3_enc1_C4.bin@512"
+ ],
+ "numa": {
+  "cpu_nodes": [
+   "node0",
+   "node1"
+  ],
+  "mems_allowed": "0-1"
+ },
+ "panel": "bench/panel_dev25.tsv",
+ "files": {
+  "dev_en_clean": 25,
+  "dev_en_other": 25,
+  "dev_ru": 25
+ }
+}

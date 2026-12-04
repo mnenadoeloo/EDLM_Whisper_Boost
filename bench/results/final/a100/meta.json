@@ -1,0 +1,146 @@
+{
+ "args": {
+  "models": [
+   "bench/models/fp16.bin",
+   "bench/models/fp16.bin@gptq",
+   "bench/models/m3_enc1_C4.bin@gptq",
+   "mixed-precision/results/xeon/models/xeon_head_C4.bin@gptq",
+   "mixed-precision/results/xeon/models/xeon_enc2_C4.bin@gptq",
+   "mixed-precision/results/xeon/models/xeon_head.bin@gptq",
+   "mixed-precision/results/xeon/models/xeon_head_g64.bin@gptq",
+   "mixed-precision/results/xeon/models/xeon_enc2.bin@gptq",
+   "mixed-precision/results/xeon/models/xeon_enc2_g64.bin@gptq",
+   "bench/models/enc_ffn.bin@gptq",
+   "bench/models/gptq16.bin@gptq",
+   "bench/models/q8_0.bin@gptq"
+  ],
+  "manifests": [
+   "../asr_data/test_en.tsv",
+   "../asr_data/test_ru.tsv"
+  ],
+  "panel": "bench/panel_test.tsv",
+  "per_subset": 50,
+  "out": "bench/results/final/a100",
+  "hf": "../whisper-small",
+  "compare": [
+   "fp16:fp16+gptq",
+   "fp16:m3_enc1_C4+gptq",
+   "fp16:xeon_head_C4+gptq",
+   "fp16:xeon_enc2_C4+gptq",
+   "fp16:enc_ffn+gptq",
+   "fp16:gptq16+gptq",
+   "fp16:q8_0+gptq",
+   "m3_enc1_C4+gptq:xeon_head_C4+gptq",
+   "m3_enc1_C4+gptq:xeon_enc2_C4+gptq",
+   "xeon_head_g64+gptq:xeon_enc2_g64+gptq",
+   "xeon_head+gptq:xeon_head_g64+gptq",
+   "xeon_enc2+gptq:xeon_enc2_g64+gptq",
+   "xeon_head+gptq:xeon_enc2+gptq"
+  ],
+  "runs": 1,
+  "cpu": false,
+  "cpus": null,
+  "threads": 4,
+  "fallback": true,
+  "runtime": "/home/karasaev.danat/work/EDLM_Whisper_Boost/mixed-precision/.work/whisper.cpp",
+  "build": "build-cuda"
+ },
+ "host": "research-cluster-karasaev-2edanat",
+ "cpu": "x86_64",
+ "gpu": "NVIDIA A100 80GB PCIe, 580.119.02",
+ "runtime_commit": "4979e04f5dcaccb36057e059bbaed8a2f5288315",
+ "models": {
+  "bench/models/fp16.bin": {
+   "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+   "mb": 465.0
+  },
+  "bench/models/m3_enc1_C4.bin": {
+   "sha256": "a1c938614f86b98ed1f72c11035b9ea994202226a0e54add06c36313914094d2",
+   "mb": 152.2
+  },
+  "mixed-precision/results/xeon/models/xeon_head_C4.bin": {
+   "sha256": "b26d84b255b371457c23aa1b44aa37a2b9a93b4ac5587ac0a078610dd04b77d6",
+   "mb": 151.9
+  },
+  "mixed-precision/results/xeon/models/xeon_enc2_C4.bin": {
+   "sha256": "7ce323065b42a996576b2dd2f569782da0997d6df16bf4c6593d9d2a267b3126",
+   "mb": 152.2
+  },
+  "mixed-precision/results/xeon/models/xeon_head.bin": {
+   "sha256": "761efa96713ec47f704c3f87a0777f5a48ea89c6b4e76446d12b3158473a99f4",
+   "mb": 151.9
+  },
+  "mixed-precision/results/xeon/models/xeon_head_g64.bin": {
+   "sha256": "feb2cccd4e574d52258286a8e6ebe8738b41fc65ccbda40693c91fbb003364dc",
+   "mb": 151.9
+  },
+  "mixed-precision/results/xeon/models/xeon_enc2.bin": {
+   "sha256": "e8685e7b3694a43d4a796a70a025836336df6cba83aba39fc44161d022dd76fb",
+   "mb": 152.2
+  },
+  "mixed-precision/results/xeon/models/xeon_enc2_g64.bin": {
+   "sha256": "61d851946c45430381c75b3713b658faae9c8302332bd6bd5421177bc605ce72",
+   "mb": 152.2
+  },
+  "bench/models/enc_ffn.bin": {
+   "sha256": "764db0898a85cb0056485a0320eb27ddf81c8a9d0cdf9530d4cf8c368f8fd6c2",
+   "mb": 165.7
+  },
+  "bench/models/gptq16.bin": {
+   "sha256": "6f864033c31774d457df22ba8ddb05b2e0d1b390970ccea314c5f4a8503bf508",
+   "mb": 138.7
+  },
+  "bench/models/q8_0.bin": {
+   "sha256": "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f",
+   "mb": 252.2
+  }
+ },
+ "contexts": [
+  "fp16.bin@0",
+  "fp16.bin@512",
+  "fp16.bin@1024",
+  "m3_enc1_C4.bin@0",
+  "m3_enc1_C4.bin@512",
+  "m3_enc1_C4.bin@1024",
+  "xeon_head_C4.bin@0",
+  "xeon_head_C4.bin@512",
+  "xeon_head_C4.bin@1024",
+  "xeon_enc2_C4.bin@0",
+  "xeon_enc2_C4.bin@512",
+  "xeon_enc2_C4.bin@1024",
+  "xeon_head.bin@0",
+  "xeon_head.bin@512",
+  "xeon_head.bin@1024",
+  "xeon_head_g64.bin@0",
+  "xeon_head_g64.bin@512",
+  "xeon_head_g64.bin@1024",
+  "xeon_enc2.bin@0",
+  "xeon_enc2.bin@512",
+  "xeon_enc2.bin@1024",
+  "xeon_enc2_g64.bin@0",
+  "xeon_enc2_g64.bin@512",
+  "xeon_enc2_g64.bin@1024",
+  "enc_ffn.bin@0",
+  "enc_ffn.bin@512",
+  "enc_ffn.bin@1024",
+  "gptq16.bin@0",
+  "gptq16.bin@512",
+  "gptq16.bin@1024",
+  "q8_0.bin@0",
+  "q8_0.bin@512",
+  "q8_0.bin@1024"
+ ],
+ "numa": {
+  "cpu_nodes": [
+   "node0",
+   "node1"
+  ],
+  "mems_allowed": "0-1"
+ },
+ "panel": "bench/panel_test.tsv",
+ "files": {
+  "test_en_clean": 150,
+  "test_en_other": 150,
+  "test_ru": 500
+ }
+}

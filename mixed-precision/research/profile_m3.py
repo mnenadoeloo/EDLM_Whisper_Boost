@@ -1,6 +1,7 @@
 """Time shape-matched GGML operations on loaded weights in a counterbalanced order."""
 import io
 import csv
+import os
 import subprocess
 from pathlib import Path
 
@@ -11,8 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    runtime = BUILD.resolve().parent
-    lib = BUILD.resolve() / "ggml/src"
+    build = Path(os.environ.get("WHISPER_BUILD", BUILD))  # e.g. .work/whisper.cpp/build-cuda on the GPU server
+    models = Path(os.environ.get("WHISPER_PROFILE_MODELS", ROOT / ".work/models"))  # holds q4_0/q5_0/q8_0.bin
+    runtime = build.resolve().parent
+    lib = build.resolve() / "ggml/src"
     binary = ROOT / ".work/m3-matmul"
     subprocess.run(["c++", "-O2", "-std=c++17", '-DWHISPER_VERSION="1.8.2"',
                     "-I", runtime / "src", "-I", runtime / "include", "-I", runtime / "ggml/include",
@@ -25,7 +28,7 @@ def main():
         out.writerow(["block", "format", "role", "K", "M", "N", "weight_buffer", "repeat", "us"])
         for i, block in enumerate([0, 5, 11]):
             for fmt in formats[i:] + formats[:i]:
-                run = subprocess.run([binary, ROOT / f".work/models/{fmt}.bin", str(block)],
+                run = subprocess.run([binary, models / f"{fmt}.bin", str(block)],
                                      capture_output=True, text=True)
                 if run.returncode:
                     raise RuntimeError(f"{fmt}/{block} returned {run.returncode}: {run.stderr[-1800:]}")

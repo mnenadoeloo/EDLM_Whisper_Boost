@@ -1,0 +1,4 @@
+test_en_clean: time(m3_enc1_C4+gptq) / time(q8_0+gptq) = 0.752x, 95% CI [0.743, 0.760]; WER(q8_0+gptq) - WER(m3_enc1_C4+gptq) = -0.134 pp, 95% CI [-0.501, +0.223]
+test_en_other: time(m3_enc1_C4+gptq) / time(q8_0+gptq) = 0.752x, 95% CI [0.743, 0.759]; WER(q8_0+gptq) - WER(m3_enc1_C4+gptq) = -0.466 pp, 95% CI [-1.070, +0.108]
+test_ru: time(m3_enc1_C4+gptq) / time(q8_0+gptq) = 0.709x, 95% CI [0.702, 0.717]; WER(q8_0+gptq) - WER(m3_enc1_C4+gptq) = -2.131 pp, 95% CI [-3.872, -0.372]
+all: time(m3_enc1_C4+gptq) / time(q8_0+gptq) = 0.729x, 95% CI [0.724, 0.735]
