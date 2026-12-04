@@ -1,45 +1,87 @@
-"""Slide 4.2: speedup to FP16 vs allowed WER growth, test (800 records), from slide_table.md "Что запускать".
+"""Rebuild the retrospective test figure from the saved final runs, without inference."""
+import csv
+from collections import Counter
+from pathlib import Path
 
-Run from bench/: python budget_curve.py  ->  results/final/budget_curve.png
-Points are the budget picks in that table (bench/results/final); edit both together.
-"""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BUDGETS = [0, 0.5, 1, 2, 4]
-# (label, colour, [(speedup, config) per budget]); budget 0: nothing passes anywhere -> FP16, labelled once
-SERIES = [
-    ("Xeon, WER Xeon", "#257de0", [(1.00, "FP16"), (6.82, "xeon_enc2_C4"), (6.82, ""), (6.96, "gptq16"), (6.96, "")]),
-    ("Xeon, WER A100", "#00b894", [(1.00, ""), (4.77, "q8_0"), (6.31, "xeon_head_C4"), (6.82, "xeon_enc2_C4"),
-                                   (6.96, "gptq16")]),
-    ("A100", "#f47230", [(1.00, ""), (1.13, "FP16 + окно"), (1.13, ""), (1.13, ""), (1.13, "")]),
-]
+FINAL = Path(__file__).resolve().parent / "results" / "final"
+BUDGETS = (0, 0.5, 1, 2, 4)
+ANCHOR = "m3_enc1_C4+gptq"
 
-fig, ax = plt.subplots(figsize=(8, 4.8), dpi=200)
-for side in ("top", "right"):
-    ax.spines[side].set_visible(False)
-for side in ("left", "bottom"):
-    ax.spines[side].set_color("#9c9c9c")
-ax.grid(axis="y", color="#e6e6e6", linewidth=0.8)
-ax.set_axisbelow(True)
-x = range(len(BUDGETS))
-for (name, color, pts), dy in zip(SERIES, (10, -16, 8)):
-    ys = [p[0] for p in pts]
-    ax.step(x, ys, where="post", color=color, linewidth=2, label=name)
-    ax.plot(x, ys, "o", color=color, markersize=7, markeredgecolor="white", markeredgewidth=2)
-    for i, (y, cfg) in enumerate(pts):
-        if cfg:  # label only where the pick changes
-            ax.annotate(f"{cfg}\n{y:.2f}×".replace(".", ","), (i, y), textcoords="offset points", xytext=(4, dy),
-                        fontsize=7.5, color="#333333", va="bottom" if dy > 0 else "top")
-ax.set_xticks(list(x), [f"{b:+g}".replace(".", ",") if b else "0" for b in BUDGETS])
-ax.set_xlabel("Допустимый рост WER на каждом корпусе, п.п.", color="#333333")
-ax.set_ylabel("Ускорение к FP16", color="#333333")
-ax.set_ylim(0, 8)
-ax.tick_params(colors="#555555")
-ax.set_title("Whisper Small: скорость при бюджете WER (test, 800 записей)", loc="left", fontsize=11, color="#111111")
-ax.legend(frameon=False, loc="center right", fontsize=8.5)
-fig.text(0.01, 0.01, "Xeon Gold 6338, 4 ядра; кроме m3_enc1_C4 ускорение — произведение двух парных замеров.\n"
-         "При бюджетах +0,5…+2 у всех точек Xeon верхняя граница CI на RU выше бюджета.", fontsize=6.5, color="#666666")
-fig.tight_layout(rect=(0, 0.06, 1, 1))
-fig.savefig("results/final/budget_curve.png")
+
+def load_run(folder):
+    times = Counter()
+    with (folder / "runs.tsv").open() as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            times[row["variant"]] += float(row["wall_ms"])
+    wer = {}
+    with (folder / "results.csv").open() as f:
+        for row in csv.DictReader(f):
+            if row["subset"] != "all":
+                wer.setdefault(row["variant"], {})[row["subset"]] = float(row["wer"])
+    return times, wer
+
+
+def finalists():
+    gpu_times, gpu_wer = load_run(FINAL / "a100")
+    gpu_speed = {name: gpu_times["fp16"] / time for name, time in gpu_times.items()}
+    times, cpu_wer = load_run(FINAL / "xeon_fp16")
+    cpu_speed = {"fp16": 1, ANCHOR: times["fp16"] / times[ANCHOR]}
+    for folder in sorted(FINAL.glob("xeon_*")):
+        if folder.name == "xeon_fp16":
+            continue
+        times, wer = load_run(folder)
+        name, = set(times) - {ANCHOR}
+        cpu_speed[name] = cpu_speed[ANCHOR] * times[ANCHOR] / times[name]
+        cpu_wer[name] = wer[name]
+    return (cpu_speed, cpu_wer), (gpu_speed, gpu_wer)
+
+
+def frontier(speed, wer):
+    """Minimum observed budget for each speed, filtering dominated candidates."""
+    points = []
+    ref = wer["fp16"]
+    candidates = sorted((max(scores[s] - ref[s] for s in ref), -speed[name], name)
+                        for name, scores in wer.items())
+    for budget, neg_speed, name in candidates:
+        if budget <= BUDGETS[-1] and (not points or -neg_speed > points[-1][1]):
+            points.append((max(budget, 0), -neg_speed, name))
+    return points
+
+
+def main():
+    fig, ax = plt.subplots(figsize=(8, 4.7), dpi=180, layout="constrained")
+    for (speeds, wer), device, color in zip(finalists(), ("Xeon", "A100"), ("#007A70", "#934293")):
+        points = frontier(speeds, wer)
+        xs = [p[0] for p in points] + [BUDGETS[-1]]
+        ys = [p[1] for p in points] + [points[-1][1]]
+        ax.step(xs, ys, where="post", label=device, color=color, linewidth=2)
+        previous = "fp16"
+        for budget in BUDGETS:
+            _, best, name = max((p for p in points if p[0] <= budget), key=lambda p: p[1])
+            ax.scatter(budget, best, color=color, marker="o" if device == "Xeon" else "s", s=32, zorder=3)
+            if name != previous:
+                label = "FP16 + окно" if name == "fp16+gptq" else name.removesuffix("+gptq")
+                value = f"{best:.2f}×".replace(".", ",")
+                ax.annotate(f"{label}  {value}", (budget, best), xytext=(3, 10),
+                            textcoords="offset points", color=color, fontsize=8)
+            previous = name
+    ax.set_xticks(BUDGETS, ["0", "+0,5", "+1", "+2", "+4"])
+    ax.set(ylim=(0, 8), xlabel="Допустимый рост WER на каждом корпусе, п.п.",
+           ylabel="Ускорение к FP16 с полным окном")
+    ax.set_title("Финалисты на test при разных бюджетах WER", loc="left")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(loc="center right", frameon=False)
+    fig.text(0.01, -0.07, "800 записей, один проход. Порог проверен по точечной оценке. У xeon_enc2_C4 верхняя граница ΔWER на RU +2,60 п.п.\n"
+             "На Xeon ускорения кандидатов к FP16 рассчитаны через парный замер с картой M3 + C4.",
+             fontsize=8)
+    fig.savefig(FINAL / "budget_curve.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    main()

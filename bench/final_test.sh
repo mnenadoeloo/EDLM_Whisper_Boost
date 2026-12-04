@@ -31,7 +31,9 @@ $RUN --models $M/fp16.bin $M/fp16.bin@gptq $M/m3_enc1_C4.bin@gptq \
   fp16:enc_ffn+gptq fp16:gptq16+gptq fp16:q8_0+gptq \
   m3_enc1_C4+gptq:xeon_head_C4+gptq m3_enc1_C4+gptq:xeon_enc2_C4+gptq \
   xeon_head_g64+gptq:xeon_enc2_g64+gptq xeon_head+gptq:xeon_head_g64+gptq xeon_enc2+gptq:xeon_enc2_g64+gptq \
-  xeon_head+gptq:xeon_enc2+gptq > final_a100.log 2>&1
+  xeon_head+gptq:xeon_enc2+gptq \
+  fp16:xeon_head+gptq fp16:xeon_head_g64+gptq fp16:xeon_enc2+gptq fp16:xeon_enc2_g64+gptq \
+  xeon_head_g64+gptq:fp16+gptq xeon_enc2_g64+gptq:fp16+gptq > final_a100.log 2>&1
 
 # 2. Xeon: по паре в процессе (в одном процессе со многими моделями порядок загрузки сдвигает время).
 #    Группа A: итог против FP16 напрямую. Группа B: кандидаты против нынешнего финалиста m3_enc1_C4.

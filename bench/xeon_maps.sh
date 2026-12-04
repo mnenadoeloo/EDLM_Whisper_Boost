@@ -40,9 +40,9 @@ for m in $MAPS; do
 done
 sha256sum $M/m3_enc1*.bin $X/models/*.bin > $OUT/sha256.txt
 
-# 4. WER на A100: весь dev (500 RU / 150 / 150), ступенчатое окно, fallback.
+# 4. WER на A100: эталон FP16 с полным окном первым; кандидаты со ступенчатым.
 REF="fp16 m3_enc1 m3_enc1_g64 m3_enc1_C4"
-MODELS="$(for n in $REF; do echo $M/$n.bin@gptq; done) $(for m in $MAPS; do for s in "" _g64 _C4; do echo $X/models/$m$s.bin@gptq; done; done)"
+MODELS="$M/fp16.bin $(for n in $REF; do echo $M/$n.bin@gptq; done) $(for m in $MAPS; do for s in "" _g64 _C4; do echo $X/models/$m$s.bin@gptq; done; done)"
 PAIRS=$(for m in $MAPS; do echo m3_enc1+gptq:$m+gptq m3_enc1_g64+gptq:${m}_g64+gptq m3_enc1_C4+gptq:${m}_C4+gptq $m+gptq:${m}_g64+gptq; done)
 python calib/evaluate.py --cli $B/bin/whisper-cli --hf $HF --manifests $DATA/dev_en.tsv $DATA/dev_ru.tsv \
   --models $MODELS --compare $PAIRS --fallback --out $OUT/a100_wer
